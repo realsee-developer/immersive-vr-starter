@@ -1,3 +1,4 @@
+import { projectPicker } from './project-picker.ts';
 import { localE57 } from './local-e57.ts';
 import { createReadStream } from 'node:fs';
 import { exportDirectory } from '../scripts/resource-download.ts';
@@ -135,6 +136,7 @@ export function createStarterServer(
   gateway: ReturnType<typeof createGateway>,
   publicRoot = resolve(import.meta.dirname, "../client")
 ) {
+  const projects = projectPicker(config);
   const selections = createSelectionStore(config.teamSource);
   const confirmedScenes = new Map<string, ReturnType<typeof selections.verify>>();
   const server = createServer((request, response) => {
@@ -142,6 +144,15 @@ export function createStarterServer(
       const url = new URL(request.url || "/", "http://127.0.0.1");
       if (url.pathname.startsWith("/api/")) {
         requireLocalRequest(request, config);
+        if (url.pathname === '/api/team/project' && request.method === 'POST' && !url.search) {
+          if (!request.headers.origin) throw new StarterError(403, 'ORIGIN_REQUIRED', 'request', 'Use the local project picker.');
+          const input = await readBody(request);
+          if ('ticket' in input) {
+            const scene = projects.finish(input.ticket);
+            return json(response, 200, { data: { ...scene, sceneHandle: selections.issue(scene.resourceCode, scene.name) } });
+          }
+          return json(response, 200, { data: projects.start(input.flow, input.lang) });
+        }
         if (url.pathname === '/api/local/e57' && request.method === 'POST' && !url.search) {
           return localE57(request, response);
         }
