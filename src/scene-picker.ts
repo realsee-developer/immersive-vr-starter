@@ -71,7 +71,10 @@ function viewerUrl(scene: TeamVr, confirmed = false) {
     selection.set('confirmed', '1');
     if (flow) selection.set('flow', flow);
   }
-  return `/${!confirmed && import.meta.env.STARTER_CASE ? '?preview=1' : ''}#${selection}`;
+  const query = new URLSearchParams();
+  if (!confirmed && import.meta.env.STARTER_CASE) query.set('preview', '1');
+  if (import.meta.env.STARTER_CASE === 'gallery' && new URLSearchParams(location.search).get('lang') === 'zh') query.set('lang', 'zh');
+  return `/${query.size ? '?' + query.toString() : ''}#${selection}`;
 }
 
 function readPage({ page, inactive }: DirectoryPage) {
@@ -231,4 +234,15 @@ confirm.addEventListener('click', async () => {
     }
   }
 });
-void loadDirectory();
+async function startPicker() {
+  if (import.meta.env.STARTER_CASE === 'gallery') {
+    const config = await requestApi<{teamConfigured: boolean}>('/api/config').catch(() => null);
+    if (config && !config.teamConfigured) {
+      count.textContent = 'Connect your Team in the agent with npm run configure -- --device, then restart the project.';
+      search.disabled = true;
+      return;
+    }
+  }
+  await loadDirectory();
+}
+void startPicker();

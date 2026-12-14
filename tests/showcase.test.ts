@@ -5,6 +5,7 @@ import { publicCase } from "../server/showcase.ts";
 test("original scenes use a fresh anonymous page cookie and an empty same-origin POST", async () => {
   const portal = "https://developer.realsee.ai";
   for (const [slug, operation] of [
+    ["new-space-original", "work"], ["new-space", "work"],
     ["factory-equipment", "work"], ["spray-booth-layout", "work"],
     ["park-facilities", "tour"], ["hospitality-vr", "tour"],
     ["hospitality-vr", "features"], ["hospitality-vr", "cover"],

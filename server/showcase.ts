@@ -3,6 +3,8 @@ import type { createGateway } from './gateway.ts';
 
 const portal = 'https://developer.realsee.ai';
 const operations = new Map([
+  ['new-space-original', ['work']],
+  ['new-space', ['work']],
   ['factory-equipment', ['work']],
   ['park-facilities', ['tour']],
   ['hospitality-vr', ['cover', 'tour', 'features']],
