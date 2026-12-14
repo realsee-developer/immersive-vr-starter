@@ -79,6 +79,12 @@ Run `npm run setup -- --framework react --case gallery` with the same install an
 
 After selection, review the suggested layout on the entrance floor. The draft uses the scanned floor and walls. It cannot verify every obstacle or clearance. Use **Arrange** to move, rotate, scale or place an exhibit manually. Unplaced exhibits remain in the list and do not appear in the tour. Switch to top view for placement and use undo or redo to revise an edit. Only the local session changes. Leaving the page or refreshing discards your adjustments.
 
+### Choose a Spatia Team project
+
+Open the running local case with `?scene-picker=1&flow=<fresh UUID>` after device authorization. The starter opens the private Developer project picker in the same browser. Sign in with the authorized Team, browse the combined project list, preview one, and select **Use this scene** to return to the case. No project ID is needed. The picker cannot switch the local configuration to another Team or app. If the request expires, start a fresh selection from the local case. Local files and the original demo need no project selection.
+
+Do not fetch rates during startup. Before a potentially paid operation, verify the applicable cost for the selected project, quote it and wait for approval. Selecting a scene never submits an export.
+
 ### Courtyard and your own E57
 
 Run the same startup commands with `--case point-cloud`. The original Courtyard loads its public point files, panoramas and audio from the Realsee CDN. It shares its Three.js renderer, navigation, measurement tools and shaders with the local scan viewer.
