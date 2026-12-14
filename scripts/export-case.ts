@@ -25,6 +25,9 @@ async function main() {
   const { resourceCode, name } = envelope.data;
   const output = exportDirectory(config, resourceCode, id);
   if (existsSync(resolve(output, 'preview'))) {
+    if (id === 'point-cloud' && existsSync(resolve(output, 'preview/scan.e57'))) {
+      console.log('Reuse Open local E57 with this file to regenerate colours without another export:', resolve(output, 'preview/scan.e57'));
+    }
     console.log('Existing export ready. Use the local preview:', output);
     return;
   }
@@ -40,7 +43,7 @@ async function main() {
       return;
     }
     // Check local processing tools before spending download quota.
-    execFileSync(python, ['-c', id === 'point-cloud' ? 'import numpy, pye57' : id === 'defurnish' ? 'import numpy, PIL' : 'import zipfile'], {stdio:'ignore'});
+    execFileSync(python, ['-c', id === 'point-cloud' ? 'import numpy, scipy, pye57, PIL' : id === 'defurnish' ? 'import numpy, PIL' : 'import zipfile'], {stdio:'ignore'});
     console.log('Submitting one task. Never resubmit after a timeout or an uncertain outcome.');
     await submitOnce(gateway, plan, output);
     console.log('Submitted. To continue after interruption use --resume with this same flow.');

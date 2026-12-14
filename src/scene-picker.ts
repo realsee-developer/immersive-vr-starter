@@ -73,7 +73,7 @@ function viewerUrl(scene: TeamVr, confirmed = false) {
   }
   const query = new URLSearchParams();
   if (!confirmed && import.meta.env.STARTER_CASE) query.set('preview', '1');
-  if (import.meta.env.STARTER_CASE === 'gallery' && new URLSearchParams(location.search).get('lang') === 'zh') query.set('lang', 'zh');
+  if (['gallery', 'point-cloud'].includes(import.meta.env.STARTER_CASE) && new URLSearchParams(location.search).get('lang') === 'zh') query.set('lang', 'zh');
   return `/${query.size ? '?' + query.toString() : ''}#${selection}`;
 }
 
@@ -235,7 +235,7 @@ confirm.addEventListener('click', async () => {
   }
 });
 async function startPicker() {
-  if (import.meta.env.STARTER_CASE === 'gallery') {
+  if (import.meta.env.STARTER_CASE === 'gallery' || import.meta.env.STARTER_CASE === 'point-cloud') {
     const config = await requestApi<{teamConfigured: boolean}>('/api/config').catch(() => null);
     if (config && !config.teamConfigured) {
       count.textContent = 'Connect your Team in the agent with npm run configure -- --device, then restart the project.';

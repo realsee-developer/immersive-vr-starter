@@ -1,3 +1,4 @@
+import { localE57 } from './local-e57.ts';
 import { createReadStream } from 'node:fs';
 import { exportDirectory } from '../scripts/resource-download.ts';
 import { publicCase, supportsShowcase, teamCase } from './showcase.ts';
@@ -141,6 +142,9 @@ export function createStarterServer(
       const url = new URL(request.url || "/", "http://127.0.0.1");
       if (url.pathname.startsWith("/api/")) {
         requireLocalRequest(request, config);
+        if (url.pathname === '/api/local/e57' && request.method === 'POST' && !url.search) {
+          return localE57(request, response);
+        }
         if (url.pathname === "/api/config" && request.method === "GET") {
           return json(response, 200, {
             data: { mode: config.mode, teamConfigured: teamConfigured(config) },

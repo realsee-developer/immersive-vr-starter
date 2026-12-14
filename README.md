@@ -79,6 +79,16 @@ Run `npm run setup -- --framework react --case gallery` with the same install an
 
 After selection, review the suggested layout on the entrance floor. The draft uses the scanned floor and walls. It cannot verify every obstacle or clearance. Use **Arrange** to move, rotate, scale or place an exhibit manually. Unplaced exhibits remain in the list and do not appear in the tour. Switch to top view for placement and use undo or redo to revise an edit. Only the local session changes. Leaving the page or refreshing discards your adjustments.
 
+### Courtyard and your own E57
+
+Run the same startup commands with `--case point-cloud`. The original Courtyard loads its public point files, panoramas and audio from the Realsee CDN. It shares its Three.js renderer, navigation, measurement tools and shaders with the local scan viewer.
+
+For existing files, use **Open local E57**. No Team account or export is needed. Install NumPy, SciPy, Pillow and pye57 in a Python 3.11+ virtual environment and activate it before starting the server, or set `REALSEE_E57_PYTHON` to the interpreter path. Choose a trusted E57 file up to 4 GiB. The local server temporarily stores it on this computer, converts it and removes the temporary files. For large scans or reuse, run `python scripts/convert-e57.py INPUT.e57 OUTPUT.json` privately and select the JSON instead. Keep both the scan and JSON outside the project. The JSON can contain private images.
+
+The original Courtyard pipeline processes all finite returns before sampling. Its 16-neighbour analysis identifies surfaces and edges, orients normals towards their stations and estimates floor, wall, ceiling, object and foliage classes. Classes toggles the per-point colours and shows preview counts. These are geometric and colour heuristics. Check them against the panoramas. Desktop and mobile use different point spacing. Scans with fewer than 16 points can only be displayed without classification. Full-resolution analysis can take several minutes and multiple GB of RAM.
+
+For floor and room names add `--regions REGIONS.json`. Use a list such as `[{"floor":"G","room":"Lobby","min":[0,0,-1],"max":[10,8,2]}]` with your own E57 world bounds in metres before centring. First match wins. Labels are optional. Without bounds, the viewer estimates storeys (≈) only when scanner heights and classified floor returns support them. Otherwise it shows the entire scan. Embedded spherical images are matched by station GUID. Check image orientation when poses are missing. Wall outlines are estimates from the scan. Native RGB takes priority. Where RGB is absent the converter projects linked full-sphere images using their poses or estimated Galois scanner axes. Compare edges and colours to the panoramas. Unresolved points remain neutral grey. Check measurements against the original E57. The synthesized demo music remains optional.
+
 ### Download-based cases
 
 Use the same startup commands with `--case defurnish`, `--case point-cloud` or `--case blender`. The public examples open without submitting a task. After device authorization, visit `/?scene-picker=1&flow=<fresh-UUID>`, select a Team VR and wait for the viewer to confirm it. Use the same API port and UUID in a second terminal. Keep the development server running.
@@ -86,10 +96,10 @@ Use the same startup commands with `--case defurnish`, `--case point-cloud` or `
 | Case | Requested artifact | Local result |
 | --- | --- | --- |
 | defurnish | All panorama indexes, one panorama ZIP | Full-resolution originals by capture index. Add an approved edited image beside its original as edited_N.jpg. The viewer also supports paired VRs or matching local 2:1 images. |
-| point-cloud | E57 point cloud for a Galois scan | Original scan.e57 and a sampled cloud.json preview. To supply bounds, run scripts/convert-e57.py with --regions and open the new JSON. |
+| point-cloud | E57 point cloud for a Galois scan | Original scan.e57 and a local cloud.json for the same Courtyard renderer. See the local scan workflow above. |
 | blender | GLB model | Load the downloaded model next to the source VR. The mesh is a reference for reconstruction in Blender. Use scripts/import-blender.py in a new Blender process to save and reopen a packed scan reference. Walls and doors still require separate modeling. |
 
-Use Python 3.11 or later. In a local virtual environment install NumPy and Pillow for panoramas or NumPy and pye57 for E57. GLB extraction uses the standard library. Keep the virtual environment and data outside the project. Replace FLOW and PYTHON below with the selection UUID and interpreter path.
+Use Python 3.11 or later. In a local virtual environment install NumPy and Pillow for panoramas or NumPy, SciPy, Pillow and pye57 for E57. GLB extraction uses the standard library. Keep the virtual environment and data outside the project. Replace FLOW and PYTHON below with the selection UUID and interpreter path.
 
 1. Preview the requested export with `npm run export:case -- --flow FLOW --python PYTHON`. Use existing customer files when available.
 2. Only after explicit approval of this scene, artifact and possible Download Center charges, append `--submit` once. No task is submitted by setup, build, opening the case or choosing the scene.

@@ -4,6 +4,7 @@ export interface LocalScene {
   name: string
   ready: () => void
   readModel?: () => Promise<Blob>
+  readScan?: () => Promise<Blob>
 }
 export let teamScene: LocalScene | undefined
 export function useLocalScene(scene: LocalScene) {

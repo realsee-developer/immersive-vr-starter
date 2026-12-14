@@ -122,7 +122,7 @@ def build(root):
             else:
                 source = out / 'scan.e57'
                 unpack(z, matches[0], source)
-                subprocess.run([sys.executable, Path(__file__).with_name('convert-e57.py'), source, out/'cloud.json'], check=True)
+                subprocess.run([sys.executable, '-B', Path(__file__).with_name('convert-e57.py'), source, out/'cloud.json'], check=True)
         else:
             raise ValueError('Unknown export type')
         out.rename(preview)
