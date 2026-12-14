@@ -12,5 +12,5 @@
     "outDir": "dist",
     "types": ["node"]
   },
-  "include": ["server", "shared", "scripts/configure-device.ts"]
+  "include": ["server", "shared", "scripts/configure-device.ts", "scripts/export-case.ts"]
 }

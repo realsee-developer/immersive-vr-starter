@@ -1,3 +1,4 @@
+import { execFile } from 'node:child_process';
 import { constants, generateKeyPairSync, privateDecrypt, createDecipheriv, randomUUID, type KeyObject } from 'node:crypto';
 import { constants as fsConstants } from 'node:fs';
 import { lstat, open, readFile, rename, link, unlink, writeFile } from 'node:fs/promises';
@@ -159,6 +160,7 @@ interface SetupOptions {
   wait?: (milliseconds: number) => Promise<void>;
   now?: () => number;
   progress?: (message: string) => void;
+  openBrowser?: (url: string) => void;
 }
 
 export async function configureDevice(options: SetupOptions = {}) {
@@ -199,10 +201,12 @@ export async function configureDevice(options: SetupOptions = {}) {
       typeof device.verificationUriComplete !== 'string') throw new DeviceSetupError('INVALID_DEVICE_RESPONSE', 'The authorization response could not be verified.');
   let verification: URL;
   try { verification = new URL(device.verificationUriComplete); } catch { throw new DeviceSetupError('INVALID_DEVICE_RESPONSE', 'The authorization response could not be verified.'); }
-  if (verification.origin !== origin || verification.pathname !== '/agent/setup' || verification.username || verification.password ||
-      verification.searchParams.get('user_code') !== device.userCode) throw new DeviceSetupError('INVALID_DEVICE_RESPONSE', 'The authorization link could not be verified.');
+  const expectedVerification = new URL('/agent/setup', origin);
+  expectedVerification.searchParams.set('user_code', device.userCode);
+  if (verification.href !== expectedVerification.href) throw new DeviceSetupError('INVALID_DEVICE_RESPONSE', 'The authorization link could not be verified.');
   options.progress?.(`Open ${verification.href}\nConfirm code ${device.userCode}, select your Team and app, then authorize.\nWaiting for your browser confirmation…`);
   const deadline = now() + device.expiresIn * 1000;
+  options.openBrowser?.(verification.href);
   let interval = device.interval;
   while (now() < deadline) {
     await wait(interval * 1000);
@@ -227,11 +231,27 @@ export async function configureDevice(options: SetupOptions = {}) {
   throw new DeviceSetupError('AUTHORIZATION_EXPIRED', 'The device code expired. Run the command again.');
 }
 
+function openAuthorizationBrowser(url: string) {
+  const [command, ...args]: [string, ...string[]] = process.platform === 'darwin'
+    ? ['open', url]
+    : process.platform === 'win32'
+      ? ['rundll32.exe', 'url.dll,FileProtocolHandler', url]
+      : ['xdg-open', url];
+  const child = execFile(command, args, { windowsHide: true, timeout: 10_000 }, (error) => {
+    if (error) console.log('Could not open the browser. Open the authorization URL above in your browser.');
+  });
+  child.stdin?.end();
+}
+
 async function main() {
   try {
-    const { values } = parseArgs({ options: { device: { type: 'boolean' }, portal: { type: 'string' }, help: { type: 'boolean' } }, strict: true });
-    if (values.help) { console.log('npm run configure -- --device\nAuthorize this project in your browser and configure its local .env.'); return; }
-    await configureDevice({ portal: values.portal, progress: (message) => console.log(message) });
+    const { values } = parseArgs({ options: { device: { type: 'boolean' }, portal: { type: 'string' }, 'no-browser': { type: 'boolean' }, help: { type: 'boolean' } }, strict: true });
+    if (values.help) { console.log('npm run configure -- --device [--no-browser]\nAuthorize this project in your browser and configure its local .env.'); return; }
+    await configureDevice({
+      portal: values.portal,
+      progress: (message) => console.log(message),
+      openBrowser: values['no-browser'] ? undefined : openAuthorizationBrowser
+    });
   } catch (error) {
     console.error(error instanceof DeviceSetupError ? error.message : 'Agent setup failed. Try again.');
     process.exitCode = 1;

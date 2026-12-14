@@ -1,3 +1,6 @@
+import { createReadStream } from 'node:fs';
+import { exportDirectory } from '../scripts/resource-download.ts';
+import { publicCase, supportsShowcase, teamCase } from './showcase.ts';
 import {
   createServer,
   type IncomingMessage,
@@ -122,6 +125,7 @@ const mimeTypes: Record<string, string> = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".jpg": "image/jpeg",
+  ".glb": "model/gltf-binary",
   ".wasm": "application/wasm",
 };
 
@@ -131,6 +135,7 @@ export function createStarterServer(
   publicRoot = resolve(import.meta.dirname, "../client")
 ) {
   const selections = createSelectionStore(config.teamSource);
+  const confirmedScenes = new Map<string, ReturnType<typeof selections.verify>>();
   const server = createServer((request, response) => {
     void (async () => {
       const url = new URL(request.url || "/", "http://127.0.0.1");
@@ -143,22 +148,76 @@ export function createStarterServer(
         }
         if (url.pathname === "/api/team/vrs" && request.method === "GET") {
           const { page, pageSize } = pagination(url);
-          const result = await gateway.list(page, pageSize);
+          const result = await gateway.list(page, pageSize, url.searchParams.get("active") === "0");
           return json(response, 200, {
             data: {
               ...result,
               list: result.list.map((vr) => ({
                 ...vr,
-                sceneHandle: selections.issue(vr.resourceCode),
+                sceneHandle: selections.issue(vr.resourceCode, vr.name),
               })),
             },
           });
         }
+        if (url.pathname === '/api/team/artifact' && request.method === 'POST') {
+          const { flow, file } = await readBody(request);
+          const scene = typeof flow === 'string' && confirmedScenes.get(flow);
+          if (!scene || typeof file !== 'string' || !/^(cloud\.json|model\.glb|index\.json|(?:pano|edited)_\d+\.jpg)$/.test(file)) {
+            throw new StarterError(403, 'INVALID_EXPORT', 'selection', 'Confirm a Team scene first.');
+          }
+          const id = file === 'model.glb' ? 'blender' : file === 'cloud.json' ? 'point-cloud' : 'defurnish';
+          const path = resolve(exportDirectory(config, scene.resourceCode, id), 'preview', file);
+          const info = await stat(path).catch(() => null);
+          if (!info?.isFile()) throw new StarterError(404, 'NO_EXPORT', 'work', 'The selected export has not been prepared.');
+          response.writeHead(200, {
+            'content-type': mimeTypes[extname(path)]!, 'content-length': info.size,
+            'cache-control': 'no-store', 'x-content-type-options': 'nosniff',
+          });
+          const stream = createReadStream(path);
+          stream.on('error', () => response.destroy());
+          response.on('close', () => stream.destroy());
+          stream.pipe(response);
+          return;
+        }
+        const route = /^\/api\/case\/([a-z-]+)\/([a-z]+)$/.exec(url.pathname);
+        if (route && request.method === 'POST' && !url.search && supportsShowcase(route[1]!, route[2]!)) {
+          const input = await readBody(request);
+          const slug = route[1]!, action = route[2]!;
+          if (Object.keys(input).length === 0) {
+            return json(response, 200, { data: await publicCase(slug, action) });
+          }
+          if (Object.keys(input).length !== 1 || !('sceneHandle' in input)) {
+            throw new StarterError(400, 'INVALID_CASE_INPUT', 'request', 'Select a scene in the local picker.');
+          }
+          const scene = selections.verify(input.sceneHandle);
+          return json(response, 200, { data: await teamCase(slug, action, scene.resourceCode, gateway) });
+        }
         if (url.pathname === "/api/team/work" && request.method === "POST") {
           const input = await readBody(request);
-          const resourceCode = selections.verify(input.sceneHandle);
+          const { resourceCode } = selections.verify(input.sceneHandle);
           return json(response, 200, {
             data: { work: await gateway.work(resourceCode) },
+          });
+        }
+        if (url.pathname === "/api/team/confirmed-scene" &&
+          (request.method === "GET" || request.method === "POST")) {
+          const flow = url.searchParams.get("flow") ?? "local";
+          if (!/^[a-zA-Z0-9_-]{1,64}$/u.test(flow))
+            throw new StarterError(400, "INVALID_FLOW", "request", "Use a valid scene selection flow.");
+          if (request.method === "POST") {
+            const input = await readBody(request);
+            const scene = selections.verify(input.sceneHandle);
+            confirmedScenes.delete(flow);
+            confirmedScenes.set(flow, scene);
+            if (confirmedScenes.size > 32) {
+              const oldest = confirmedScenes.keys().next().value;
+              if (oldest) confirmedScenes.delete(oldest);
+            }
+            return json(response, 200, { data: { confirmed: true } });
+          }
+          const scene = confirmedScenes.get(flow);
+          return json(response, 200, {
+            data: scene ? { ...scene, sceneHandle: selections.issue(scene.resourceCode, scene.name) } : null,
           });
         }
         return json(response, 404, {

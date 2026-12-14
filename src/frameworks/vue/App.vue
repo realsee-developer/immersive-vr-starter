@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, shallowRef } from 'vue';
-import { createTour, initialTourState, type Tour } from '../../experience';
+import { createTour, initialTourState, tourReadyStatus, type Tour } from '../../experience';
 const host = ref<HTMLDivElement>();
 const state = shallowRef({ ...initialTourState });
 let tour: Tour | undefined;
@@ -21,11 +21,11 @@ onUnmounted(() => tour?.dispose());
     <footer class="tour-footer">
       <div class="tour-caption"><span class="tour-eyebrow">{{ state.source === 'demo' ? 'Public tour' : 'Your Team' }}</span><h1>{{ state.title }}</h1><p>Drag or swipe to look around.</p></div>
       <div class="tour-controls" role="group" aria-label="Tour controls">
-        <button :disabled="state.phase !== 'ready'" :aria-label="state.mode === 'Panorama' ? 'Switch to Floorplan' : 'Switch to Panorama'" @click="tour?.changeMode()"><span aria-hidden="true">{{ state.mode === 'Panorama' ? '◇' : '◎' }}</span>{{ state.mode === 'Panorama' ? 'Floorplan' : 'Panorama' }}</button>
+        <button :disabled="state.phase !== 'ready'" :aria-label="state.mode === 'Panorama' ? 'Switch to Top view' : 'Switch to Panorama'" @click="tour?.changeMode()"><span aria-hidden="true">{{ state.mode === 'Panorama' ? '◇' : '◎' }}</span>{{ state.mode === 'Panorama' ? 'Top view' : 'Panorama' }}</button>
       </div>
       <button class="glass-button fullscreen-button" aria-label="Toggle fullscreen" @click="tour?.toggleFullscreen()"><span aria-hidden="true">⛶</span></button>
     </footer>
-    <span class="sr-only" role="status" aria-live="polite">{{ state.phase === 'ready' ? `Ready. ${state.mode} view.` : '' }}</span>
+    <span :class="state.returnToAgent && state.phase === 'ready' ? 'tour-agent-hint' : 'sr-only'" role="status" aria-live="polite">{{ tourReadyStatus(state) }}</span>
     <section v-if="state.catalogOpen" class="space-menu" aria-label="Spaces">
       <div class="space-menu-heading"><h2>Choose a space</h2><button aria-label="Close spaces" @click="tour?.closeScenes()">×</button></div>
       <button class="space-option" @click="tour?.openDemo()"><span>The Apartment</span><small>Public tour</small></button>

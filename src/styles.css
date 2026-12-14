@@ -42,6 +42,12 @@ a { color: inherit; text-decoration: none; }
 .tour-controls button span { font-size: 20px; line-height: 1; }
 .fullscreen-button { width: 48px; min-height: 48px; padding: 0; background: #20272b99; color: #fff; backdrop-filter: blur(16px); font-size: 24px; box-shadow: none; }
 .fullscreen-button:hover { background: #20272be6; color: #fff; }
+.tour-agent-hint {
+  position: absolute; z-index: 3; top: max(100px, calc(env(safe-area-inset-top) + 76px)); left: 50%;
+  transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px);
+  padding: 10px 16px; border-radius: 8px; background: #20272bf2; color: #fff;
+  font-size: 14px; line-height: 1.5; text-align: center; pointer-events: none;
+}
 .tour-notice { position: absolute; z-index: 5; top: 100px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 20px; width: min(90%, 36rem); padding: 16px 20px; border-radius: 12px; background: #20272bf2; color: #fff; font-size: 13px; line-height: 1.6; }
 .tour-notice button { color: inherit; background: none; border: 0; font-size: 24px; }
 .space-menu { position: absolute; z-index: 4; top: 90px; right: max(var(--tour-edge), env(safe-area-inset-right)); width: min(360px, calc(100% - 48px)); max-height: calc(100dvh - 126px); overflow-y: auto; border-radius: 18px; padding: 28px; background: #fff; color: var(--tour-ink); box-shadow: 0 16px 64px #0003; }

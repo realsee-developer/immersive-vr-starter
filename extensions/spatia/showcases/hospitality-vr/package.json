@@ -1,0 +1,14 @@
+{
+  "name": "@showcase/hospitality-vr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@realsee/dnalogel": "file:vendor/dnalogel-3.81.8-muse.tgz",
+    "@realsee/five": "6.9.2",
+    "lucide-react": "1.43.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "three": "0.117.1"
+  }
+}

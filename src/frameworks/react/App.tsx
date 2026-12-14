@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { createTour, initialTourState, type Tour } from '../../experience';
+import { createTour, initialTourState, tourReadyStatus, type Tour } from '../../experience';
 
 export function App() {
   const host = useRef<HTMLDivElement>(null);
@@ -24,11 +24,11 @@ export function App() {
       <footer className="tour-footer">
         <div className="tour-caption"><span className="tour-eyebrow">{state.source === 'demo' ? 'Public tour' : 'Your Team'}</span><h1>{state.title}</h1><p>Drag or swipe to look around.</p></div>
         <div className="tour-controls" role="group" aria-label="Tour controls">
-          <button onClick={() => void tour.current?.changeMode()} disabled={state.phase !== 'ready'} aria-label={state.mode === 'Panorama' ? 'Switch to Floorplan' : 'Switch to Panorama'}><span aria-hidden="true">{state.mode === 'Panorama' ? '◇' : '◎'}</span>{state.mode === 'Panorama' ? 'Floorplan' : 'Panorama'}</button>
+          <button onClick={() => void tour.current?.changeMode()} disabled={state.phase !== 'ready'} aria-label={state.mode === 'Panorama' ? 'Switch to Top view' : 'Switch to Panorama'}><span aria-hidden="true">{state.mode === 'Panorama' ? '◇' : '◎'}</span>{state.mode === 'Panorama' ? 'Top view' : 'Panorama'}</button>
         </div>
         <button className="glass-button fullscreen-button" onClick={() => void tour.current?.toggleFullscreen()} aria-label="Toggle fullscreen"><span aria-hidden="true">⛶</span></button>
       </footer>
-      <span className="sr-only" role="status" aria-live="polite">{state.phase === 'ready' ? `Ready. ${state.mode} view.` : ''}</span>
+      <span className={state.returnToAgent && state.phase === 'ready' ? 'tour-agent-hint' : 'sr-only'} role="status" aria-live="polite">{tourReadyStatus(state)}</span>
       {state.catalogOpen && <section className="space-menu" aria-label="Spaces">
         <div className="space-menu-heading"><h2>Choose a space</h2><button onClick={() => tour.current?.closeScenes()} aria-label="Close spaces">×</button></div>
         <button className="space-option" onClick={() => tour.current?.openDemo()}><span>The Apartment</span><small>Public tour</small></button>

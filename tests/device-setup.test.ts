@@ -69,7 +69,12 @@ function deviceFixture(options: { errors?: string[]; payload?: unknown; link?: s
 test('device authorization polls, decrypts in the client, and saves only a private local environment file', async () => {
   const path = await directory();
   const fixture = deviceFixture({ errors: ['AUTHORIZATION_PENDING', 'SLOW_DOWN'] });
-  const result = await configureDevice({ directory: path, portal, fetch: fixture.request, now: fixture.now, wait: fixture.wait, progress: (message) => fixture.progress.push(message) });
+  const opened: string[] = [];
+  const result = await configureDevice({ directory: path, portal, fetch: fixture.request, now: fixture.now, wait: fixture.wait, progress: (message) => fixture.progress.push(message), openBrowser: (url) => {
+    assert.equal(fixture.requestCount(), 1);
+    opened.push(url);
+  } });
+  assert.deepEqual(opened, [`${portal}/agent/setup?user_code=${userCode}`]);
   assert.equal(result.status, 'configured');
   const text = await readFile(join(path, '.env'), 'utf8');
   const env = parseEnv(text);
@@ -211,7 +216,7 @@ test('decrypted gateway configuration only accepts the two exact official HTTPS 
 test('an unrelated verification page cannot collect authorization', async () => {
   const path = await directory();
   const fixture = deviceFixture({ link: `https://other.invalid/agent/setup?user_code=${userCode}` });
-  await assert.rejects(configureDevice({ directory: path, portal, fetch: fixture.request }), { code: 'INVALID_DEVICE_RESPONSE' });
+  await assert.rejects(configureDevice({ directory: path, portal, fetch: fixture.request, openBrowser: () => assert.fail('Unexpected browser launch') }), { code: 'INVALID_DEVICE_RESPONSE' });
   assert.equal(fixture.requestCount(), 1);
 });
 

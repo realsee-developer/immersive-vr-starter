@@ -14,6 +14,7 @@ export interface TeamVr {
   resourceCode: string;
   name: string;
   sceneHandle: string;
+  coverUrl?: string;
 }
 export interface TeamDirectory {
   list: TeamVr[];

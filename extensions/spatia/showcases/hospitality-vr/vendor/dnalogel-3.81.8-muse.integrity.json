@@ -1,0 +1,11 @@
+{
+  "package": "@realsee/dnalogel",
+  "version": "3.81.8",
+  "source": "https://registry.npmjs.org/@realsee/dnalogel/-/dnalogel-3.81.8.tgz",
+  "originalIntegrity": "sha512-zV6SCrsvm6PoDGanPytZGIv1gtoSy3o1XQOXi1LhCRXjFfVJW19JreFzH9HE2LgkHKFfqzXvjjOkYk31pAk++w==",
+  "patchedIntegrity": "sha512-eiIj/OWv4RxOI1hQvTXL068MVIYMnu1BwLKZJs5+JCTnshd3tG0RJ223FjKIaJzgylIeZDhNO/v7Q6SPZTo7ww==",
+  "changedFiles": [
+    "package/libs/MeasurePlugin/Controller.js",
+    "package/dist/index.js"
+  ]
+}

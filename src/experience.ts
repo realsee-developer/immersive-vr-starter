@@ -8,6 +8,7 @@ export interface TourState {
   source: 'demo' | 'team';
   mode: string;
   message: string;
+  returnToAgent: boolean;
   notice: string;
   teamConfigured: boolean;
   catalogOpen: boolean;
@@ -19,16 +20,25 @@ export interface TourState {
 }
 export const initialTourState: TourState = {
   phase: 'loading', title: 'The Apartment', source: 'demo', mode: 'Panorama',
-  message: 'Opening your space…', notice: '', teamConfigured: false,
+  message: 'Opening your space…', returnToAgent: false, notice: '', teamConfigured: false,
   catalogOpen: false, directory: null, directoryBusy: false, directoryError: '',
   hasNextPage: false, hasPreviousPage: false,
 };
+
+export function tourReadyStatus(state: TourState) {
+  if (state.phase !== 'ready') return '';
+  if (state.returnToAgent) return 'Scene ready. Return to your AI agent to continue creating with this scene.';
+  return state.mode === 'Topview' ? 'Ready. Top view.' : `Ready. ${state.mode} view.`;
+}
 
 type MountedScene = { five: FiveInstance; layer: HTMLDivElement; stop?: () => void };
 
 /** The renderer and authorized data flow are shared. Each framework owns its UI. */
 export function createTour(host: HTMLElement, onChange: (state: TourState) => void) {
-  let state: TourState = { ...initialTourState };
+  let state: TourState = {
+    ...initialTourState,
+    catalogOpen: new URLSearchParams(window.location.search).get('spaces') === '1',
+  };
   let disposed = false;
   let sceneGeneration = 0;
   let directoryGeneration = 0;
@@ -38,6 +48,7 @@ export function createTour(host: HTMLElement, onChange: (state: TourState) => vo
   let directoryRequest: AbortController | null = null;
   let workRequest: AbortController | null = null;
   let modeBusy = false;
+  const selection = new URLSearchParams(window.location.hash.slice(1));
   const emit = (patch: Partial<TourState>) => {
     if (disposed) return;
     state = { ...state, ...patch };
@@ -55,7 +66,7 @@ export function createTour(host: HTMLElement, onChange: (state: TourState) => vo
   });
   resize.observe(host);
 
-  async function loadScene(vr?: TeamVr) {
+  async function loadScene(vr?: Pick<TeamVr, 'name' | 'sceneHandle'>, confirmed = false) {
     const generation = ++sceneGeneration;
     workRequest?.abort();
     const request = new AbortController();
@@ -93,7 +104,22 @@ export function createTour(host: HTMLElement, onChange: (state: TourState) => vo
         if (current?.five === five) emit({ mode });
       });
       five.refresh({ width: host.clientWidth, height: host.clientHeight });
-      emit({ phase: 'ready', title: vr?.name || 'The Apartment', source: vr ? 'team' : 'demo', mode: five.state.mode, message: 'Ready' });
+      emit({ phase: 'ready', title: vr?.name || 'The Apartment', source: vr ? 'team' : 'demo', mode: five.state.mode, message: 'Ready', returnToAgent: false });
+      if (vr && confirmed) {
+        const flow = selection.get('flow');
+        const query = flow ? `?${new URLSearchParams({ flow })}` : '';
+        try {
+          await requestApi<{ confirmed: true }>(`/api/team/confirmed-scene${query}`, {
+            method: 'POST', signal: request.signal,
+            body: JSON.stringify({ sceneHandle: vr.sceneHandle }),
+          });
+          if (!disposed && generation === sceneGeneration) emit({ returnToAgent: true });
+        } catch {
+          if (!disposed && generation === sceneGeneration) emit({
+            notice: 'Your scene opened, but the agent could not receive the selection. Refresh this page to try again.',
+          });
+        }
+      }
     } catch {
       if (staging && pending.has(staging)) destroy(staging);
       if (disposed || generation !== sceneGeneration) return;
@@ -128,7 +154,7 @@ export function createTour(host: HTMLElement, onChange: (state: TourState) => vo
     modeBusy = true;
     const scene = current;
     try {
-      await scene.five.changeMode(scene.five.state.mode === 'Panorama' ? 'Floorplan' : 'Panorama');
+      await scene.five.changeMode(scene.five.state.mode === 'Panorama' ? 'Topview' : 'Panorama');
       if (current === scene) emit({ mode: scene.five.state.mode, notice: '' });
     } catch {
       if (current === scene) emit({ notice: 'A floorplan is not available for this space. You can keep exploring the current view.' });
@@ -147,11 +173,15 @@ export function createTour(host: HTMLElement, onChange: (state: TourState) => vo
     if (event.key.toLowerCase() === 'f') void toggleFullscreen();
   };
   document.addEventListener('keydown', keyboard);
-  void loadScene();
+  const sceneHandle = selection.get('scene');
+  const name = selection.get('name');
+  const selectedScene = sceneHandle && name ? { sceneHandle, name } : undefined;
+  const confirmedSelection = selection.get('confirmed') === '1';
+  void loadScene(selectedScene, confirmedSelection);
   void requestApi<StarterConfig>('/api/config', { signal: configRequest.signal }).then((config) => {
+    if (disposed) return;
     emit({ teamConfigured: config.teamConfigured });
-    // Even an explicitly configured Team starts on the public tour. Opening
-    // its space list is an intentional action, without inheriting portal state.
+    if (state.catalogOpen && config.teamConfigured) void loadDirectory();
   }).catch(() => { /* A static public tour remains usable without the local backend. */ });
 
   return {
@@ -160,7 +190,7 @@ export function createTour(host: HTMLElement, onChange: (state: TourState) => vo
     openDemo: () => { emit({ catalogOpen: false }); void loadScene(); },
     selectScene: (vr: TeamVr) => { emit({ catalogOpen: false }); void loadScene(vr); },
     dismissNotice: () => emit({ notice: '' }),
-    retry: () => { if (!current) void loadScene(); },
+    retry: () => { if (!current) void loadScene(selectedScene, confirmedSelection); },
     dispose() {
       disposed = true;
       ++sceneGeneration;
