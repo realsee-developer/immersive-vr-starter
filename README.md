@@ -69,9 +69,15 @@ The bundled `src/real-demo-work.json` is the official photographed sample from h
 
 ## Run an original Spatia AI case
 
-Use the distributed ZIP. Its optional extensions/spatia workspace contains the same React source and assets as the public showcases. Run `npm run setup -- --framework react --case equipment`, `npm ci`, `npm ci --prefix extensions/spatia`, `npm run check`, `npm run build` and `npm run dev`. Choose equipment, park, hotel or workshop. The case takes precedence over the ordinary starter UI. Remove the case field from .starter.json and restart to restore the ordinary tour.
+Use the distributed ZIP. Its optional extensions/spatia workspace contains the same React source and assets as the public showcases. Run `npm run setup -- --framework react --case equipment`, `npm ci`, `npm ci --prefix extensions/spatia`, `npm run check`, `npm run build` and `npm run dev`. Choose equipment, gallery, park, hotel or workshop. The case takes precedence over the ordinary starter UI. Remove the case field from .starter.json and restart to restore the ordinary tour.
 
 The base URL opens the original public scene. To switch to your own VR, authorize as described above, restart and open /?scene-picker=1. The picker lists active and inactive VRs visible to the authorized app without changing activation. After previewing, select **Use this scene**. The chosen VR opens in the same original interface. Hotel confirmation requires entering the tour. Use your own register and scene positions for inspections. Some interactions require tags, guides, or geometry in your VR. Never share a private selection URL. The licenses in the corresponding source folders and the third-party asset terms apply.
+
+### Virtual exhibition
+
+Run `npm run setup -- --framework react --case gallery` with the same install and run commands. The original gallery and apartment share three exhibit instances. **Use my Team VR** opens the scene picker. If Team access is missing, follow the browser authorization steps above and restart. The picker uses a signed selection. API allowance may apply, but no model export is needed.
+
+After selection, review the suggested layout on the entrance floor. The draft uses the scanned floor and walls. It cannot verify every obstacle or clearance. Use **Arrange** to move, rotate, scale or place an exhibit manually. Unplaced exhibits remain in the list and do not appear in the tour. Switch to top view for placement and use undo or redo to revise an edit. Only the local session changes. Leaving the page or refreshing discards your adjustments.
 
 ### Download-based cases
 

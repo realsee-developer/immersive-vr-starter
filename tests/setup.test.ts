@@ -24,7 +24,7 @@ test('a selected case survives framework changes and invalid input leaves the pr
   const setup = (...args: string[]) => execFileSync(process.execPath, [script, ...args], { cwd: root, stdio: 'pipe' });
   try {
     await writeFile(resolve(root, '.env'), 'KEEP=unchanged\n');
-    for (const id of ['equipment', 'hotel', 'park', 'workshop']) {
+    for (const id of ['equipment', 'gallery', 'hotel', 'park', 'workshop']) {
       setup('--framework', 'react', '--case', id);
       setup('--framework', 'vue');
       assert.throws(() => setup('--framework', 'typescript', '--case', '__proto__'));

@@ -1,0 +1,43 @@
+{
+  "version": 8,
+  "resourceCode": "1D4jqRjPBtBRdPt3xJ",
+  "title": "观察生命的形态",
+  "items": [
+    {
+      "id": "artwork-1",
+      "name": "南方古猿 · 面部",
+      "position": [
+        -1.1,
+        -1.3154,
+        -4.6
+      ],
+      "scale": 2.5,
+      "rotation": 30,
+      "placed": true
+    },
+    {
+      "id": "artwork-2",
+      "name": "南方古猿 · 轮廓",
+      "position": [
+        -2.0722,
+        -1.3075,
+        -0.2758
+      ],
+      "scale": 2.5,
+      "rotation": 330,
+      "placed": true
+    },
+    {
+      "id": "artwork-3",
+      "name": "非洲象",
+      "position": [
+        -5.45,
+        -1.3112,
+        -3.24
+      ],
+      "scale": 0.55,
+      "rotation": 30,
+      "placed": true
+    }
+  ]
+}
