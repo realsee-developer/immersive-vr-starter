@@ -1,4 +1,6 @@
-"""Run with Python 3.11+, NumPy, pye57 and Pillow outside the JS-only checks."""
+"""Run with Python 3.11+, NumPy, SciPy, pye57 and Pillow outside the JS-only checks."""
+import base64
+import gzip
 import io
 import json
 from pathlib import Path
@@ -65,6 +67,86 @@ class ExportBuildTest(unittest.TestCase):
         self.assertEqual(cloud['scans'], 2)
         self.assertEqual(len(cloud['points']), 200)
         self.assertAlmostEqual(cloud['points'][100][0]-cloud['points'][0][0], 20)
+
+        preview = cloud['courtyard']
+        self.assertEqual(preview['neutral'], 200)
+        self.assertEqual(preview['projected'], 0)
+        self.assertEqual(len(preview['places']), 2)
+        self.assertFalse(any('photo' in r for r in preview['places']))
+        self.assertAlmostEqual(preview['places'][1]['hotspot'][0]-preview['places'][0]['hotspot'][0], 20)
+
+    def test_registered_rgb_and_storeys_follow_sorted_coordinates(self):
+        source = self.root / 'rgb.e57'
+        with pye57.E57(str(source), mode='w') as scan:
+            red = np.array([73, 22, 182], dtype=np.uint8)
+            scan.write_scan_raw(dict(cartesianX=np.array([3., 1., 2.]), cartesianY=np.array([1., 2., 3.]),
+                                cartesianZ=np.array([4., 0., 0.]), colorRed=red, colorGreen=red, colorBlue=red))
+        regions = self.root / 'regions.json'
+        regions.write_text(json.dumps([dict(floor='G', min=[0,0,-1], max=[4,4,2]),
+                                       dict(floor='L2', min=[0,0,2], max=[4,4,5])]))
+        output = self.root / 'preview.json'
+        subprocess.run([sys.executable, '-B', SCRIPT.with_name('convert-e57.py'), source, output, '--regions', regions], check=True)
+        data = json.loads(output.read_text())['courtyard']
+        pcb = gzip.decompress(base64.b64decode(data['cloud']))
+        self.assertEqual(struct.unpack_from('<4sI', pcb), (b'PCB3', 3))
+        x_sorted = np.argsort(list(pcb[32:35]))
+        self.assertEqual(np.array(list(pcb[32+6*3:32+7*3]))[x_sorted].tolist(), [22, 182, 73])
+        self.assertEqual(np.array(list(base64.b64decode(data['levels'])))[x_sorted].tolist(), [1, 1, 2])
+        self.assertEqual(data['neutral'] + data['projected'], 0)
+
+    def test_per_point_classification_before_desktop_and_mobile_sampling(self):
+        source = self.root / 'room.e57'
+        a, b = np.meshgrid(np.linspace(-1, 1, 141), np.linspace(-1, 1, 141))
+        a, b = a.ravel(), b.ravel()
+        xyz = np.vstack([np.c_[a, b, a*0-1.2], np.c_[a, b, a*0+1.2],
+                         np.c_[a*0-1, b, a*1.2], np.c_[a, b, a*0-0.2]])
+        with pye57.E57(str(source), mode='w') as scan:
+            scan.write_scan_raw(dict(zip(['cartesianX', 'cartesianY', 'cartesianZ'], xyz.T)))
+        out = self.root/'room.json'
+        subprocess.run([sys.executable, '-B', SCRIPT.with_name('convert-e57.py'), source, out], check=True)
+        data = json.loads(out.read_text())['courtyard']
+        self.assertEqual(data['processed'], len(xyz))
+        self.assertGreater(data['classified'], data['count'])
+        self.assertGreater(data['count'], data['mobile']['count'])
+        for sample in (data, data['mobile']):
+            pcb = gzip.decompress(base64.b64decode(sample['cloud']))
+            flags, edges = np.frombuffer(pcb[32:], dtype='u1').reshape(11, -1)[9:]
+            self.assertEqual(sample['count'], len(flags))
+            self.assertTrue({0, 1, 2, 3}.issubset(set(flags & 7)))
+            self.assertTrue((flags & 96).any())
+            self.assertTrue((flags & 8).any())
+            self.assertGreater(edges.max(), 0)
+            self.assertEqual(sum(sample['classes'].values()), sample['count'])
+
+    def test_surface_support_and_inferred_floor_cells(self):
+        sys.path.insert(0, str(SCRIPT.parent))
+        self.addCleanup(sys.path.pop, 0)
+        from courtyard import reconcile_surfaces, Floors
+        a, b = np.meshgrid(np.linspace(0, 1, 55), np.linspace(0, 1, 55))
+        plane = np.c_[a.ravel(), a.ravel()*0, b.ravel()]
+        p = np.vstack((plane, plane+[0, 3, 0], [[7, 3, 8]]))
+        sem = np.zeros(len(p), dtype='u1')
+        sem[1::2] = 3
+        sem[-1] = 3
+        reconcile_surfaces(p, sem, np.ones(len(p)), np.zeros_like(p), np.ones(len(p)))
+        self.assertEqual(sem[1], 0)
+        self.assertEqual(sem[-1], 3)
+        floors = Floors([], np.zeros(3))
+        eyes = np.array([[0., 1.2, 0.], [0., 4.2, 0.]])
+        floors.infer(p, sem, eyes)
+        self.assertEqual(floors.upper(eyes).tolist(), [1, 2])
+
+    def test_panorama_colours_follow_camera_rotation_wrap_and_poles(self):
+        sys.path.insert(0, str(SCRIPT.parent))
+        self.addCleanup(sys.path.pop, 0)
+        from courtyard import project_rgb, camera
+        from types import SimpleNamespace
+        image = Image.fromarray(np.arange(32, dtype='u1').reshape(4, 8))
+        pose = SimpleNamespace(rotation_matrix=np.array([[0.,0.,1.],[1.,0.,0.],[0.,-1.,0.]]), translation=np.array([3.,1.,2.]))
+        world = np.array([[4.,1.,2.],[3.,2.,2.],[2.,1.,2.],[3.,0.,2.],[3.,1.,3.],[3.,1.,1.]])
+        rays, heading = camera(SimpleNamespace(isDefined=lambda _: False), pose, world)
+        self.assertTrue(heading['estimated'])
+        self.assertEqual(project_rgb(image, rays)[:,0].tolist(), [20, 22, 16, 18, 4, 28])
 
     def test_full_panorama_inventory_and_missing_point(self):
         with zipfile.ZipFile(self.root / 'artifact.zip', 'w') as z:

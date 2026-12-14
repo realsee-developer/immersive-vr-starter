@@ -7,3 +7,6 @@ dist/
 test-results/
 
 .starter.json
+
+# Python conversion helpers
+__pycache__/

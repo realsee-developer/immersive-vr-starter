@@ -11,6 +11,7 @@ if (handle) {
   useLocalScene({
     name,
     readModel: () => readArtifact('model.glb'),
+    readScan: () => readArtifact('cloud.json'),
     ready() {
       if (selection.get('confirmed') !== '1') return;
       void requestApi(confirmation, { method: 'POST', body: JSON.stringify({sceneHandle: handle}) })

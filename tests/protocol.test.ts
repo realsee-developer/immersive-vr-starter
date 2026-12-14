@@ -522,3 +522,15 @@ test("the picker can request inactive VRs for the authorized Team without changi
     });
   });
 });
+
+test("local E57 conversion rejects cross-origin requests, missing origin and invalid files before processing", async () => {
+  await localServer(baseConfig, createGateway(baseConfig), async (origin) => {
+    const post = (headers: Record<string,string>) => fetch(origin + "/api/local/e57", {
+      method: "POST", headers: {"content-type": "application/vnd.astm.e57", ...headers}, body: "too short",
+    });
+    assert.equal((await post({origin: "https://other.invalid"})).status, 403);
+    assert.equal((await post({})).status, 400);
+    assert.equal((await post({origin})).status, 400);
+    assert.equal((await post({origin, "content-type": "text/plain"})).status, 400);
+  });
+});
