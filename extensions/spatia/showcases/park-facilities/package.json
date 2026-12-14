@@ -1,0 +1,13 @@
+{
+  "name": "@showcase/park-facilities",
+  "version": "1.0.0",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@realsee/five": "6.9.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.117.1"
+  }
+}

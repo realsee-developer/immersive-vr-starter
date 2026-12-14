@@ -11,10 +11,11 @@ export function createSelectionStore(teamSource: string, now = Date.now) {
     return createHmac("sha256", secret).update(body).digest("base64url");
   }
   return {
-    issue(resourceCode: string) {
+    issue(resourceCode: string, name: string) {
       const body = Buffer.from(
         JSON.stringify({
           resourceCode,
+          name,
           teamSource,
           expires: now() + SELECTION_TTL_MS,
         })
@@ -49,6 +50,9 @@ export function createSelectionStore(teamSource: string, now = Date.now) {
         !data ||
         typeof data !== "object" ||
         !("resourceCode" in data) ||
+        !("name" in data) ||
+        typeof data.name !== "string" ||
+        !data.name ||
         !("teamSource" in data) ||
         !("expires" in data) ||
         typeof data.resourceCode !== "string" ||
@@ -65,7 +69,7 @@ export function createSelectionStore(teamSource: string, now = Date.now) {
           "This selection expired after five minutes. Refresh the Team directory and select the VR again."
         );
       }
-      return data.resourceCode;
+      return { resourceCode: data.resourceCode, name: data.name };
     },
   };
 }

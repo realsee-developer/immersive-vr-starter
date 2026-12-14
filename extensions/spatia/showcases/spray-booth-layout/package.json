@@ -1,0 +1,14 @@
+{
+  "name": "@showcase/spray-booth-layout",
+  "version": "1.0.0",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@realsee/five": "6.9.2",
+    "@tabler/icons-react": "3.44.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "three": "0.117.1"
+  }
+}

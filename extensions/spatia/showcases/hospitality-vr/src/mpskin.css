@@ -1,0 +1,244 @@
+/* Geometry follows the supplied MPSkin tour; color is the Hilton layer. */
+:root { --skin-panel: rgba(240, 244, 248, .78); --skin-ink: #002f61; }
+.experience { min-height: 0; font-family: Arial, Helvetica, sans-serif; }
+.experience .header { inset: 0 0 auto; height: 100px; padding: 0; background: transparent; border: 0; pointer-events: none; }
+.experience .header button { pointer-events: auto; }
+.experience .brand { position: absolute; left: 30px; top: 22px; gap: 0; padding: 0; }
+.experience .hilton-logo { width: 150px; height: 53px; filter: brightness(0) invert(1); }
+.experience .brand-sub { color: white; font-size: 12px; line-height: 16px; letter-spacing: 0; font-weight: 400; }
+.experience .header-actions { position: static; }
+.experience .language { display: none; }
+.experience .menu-toggle { position: absolute; top: 0; right: 0; height: 40px; width: 111px; min-width: 0; padding: 0 10px; gap: 8px; border: 0; border-radius: 0; background: var(--skin-panel); color: var(--skin-ink); font-size: 20px; font-weight: 400; letter-spacing: 0; backdrop-filter: none; }
+.experience .menu-toggle svg { width: 22px; height: 22px; }
+.experience .cover-image { inset: 0; filter: brightness(.85); }
+.experience.is-cover .vignette { inset: 0; background: none; }
+.experience .welcome-play { left: 50%; top: 50%; transform: translate(-50%, -50%); gap: 0; }
+.experience .play-button { width: 110px; height: 110px; border: 5px solid white; padding-left: 7px; background: transparent; backdrop-filter: none; }
+.experience .play-button svg { width: 48px; height: 48px; }
+.experience .play-ring { display: none; }
+.experience .navigation { position: absolute; top: 42px; right: 5px; bottom: 0; width: 355px; max-width: calc(100vw - 10px); padding: 0; margin: 0; border: 0; border-radius: 0; background: var(--skin-panel); color: var(--skin-ink); box-shadow: none; backdrop-filter: none; overflow-y: auto; scrollbar-width: thin; }
+.experience .menu-scrim { background: transparent; backdrop-filter: none; }
+.experience .nav-intro { padding: 11px 10px 8px; min-height: 76px; border-bottom: 2px solid #002f614d; }
+.experience .nav-intro > span { font-style: italic; font-size: 12px; }
+.experience .nav-intro h2 { font-size: 16px; line-height: 20px; font-weight: 400; margin: 2px 0 0; }
+.experience .nav-row { min-height: 47px; height: 47px; border-bottom: 2px solid #002f614d; padding: 8px 10px; gap: 10px; font-size: 16px; line-height: 22px; color: var(--skin-ink); font-weight: 400; }
+.experience .nav-row > svg:first-child { width: 21px; height: 21px; }
+.experience .nav-row > svg:last-child { margin-left: auto; width: 18px; height: 18px; border: 2px solid currentColor; border-radius: 50%; padding: 1px; transform: rotate(90deg); }
+.experience .nav-row > svg.turn { transform: rotate(0deg); }
+.experience .nav-category { border: 0; }
+.experience .nav-scenes { padding: 7px 8px 10px 38px; border-bottom: 2px solid #002f614d; background: transparent; }
+.experience .nav-scene { display: flex; min-height: 24px; height: auto; padding: 2px 0; gap: 7px; border: 0; border-radius: 0; background: transparent; color: var(--skin-ink); text-align: left; font-size: 14px; line-height: 20px; }
+.experience .nav-scene img, .experience .nav-scene small { display: none; }
+.experience .nav-scene > svg { order: -1; width: 15px; min-width: 15px; }
+.experience .nav-scene.active { background: transparent; font-weight: 600; }
+.experience .nav-footer { font-size: 12px; padding: 10px; }
+.hospitality-intro .social-links, .hospitality-intro .address-links,
+.hospitality-footer .video-row, .hospitality-footer .discover-links { display: none; }
+.experience .hospitality-links { padding: 0; border: 0; }
+.experience .hospitality-links details { margin: 0; border: 0; border-bottom: 2px solid #002f614d; border-radius: 0; background: transparent; }
+.experience .hospitality-links summary { min-height: 47px; padding: 12px 10px; font-size: 16px; font-weight: 400; cursor: pointer; }
+.experience .hospitality-links .discover-links summary::before { content: '◉'; display: inline-block; margin-right: 10px; }
+.experience .hospitality-links .social-links summary::before { content: '♙'; display: inline-block; margin-right: 10px; }
+.experience .hospitality-links .address-links summary::before { content: '⌖'; display: inline-block; margin-right: 10px; }
+.experience .hospitality-links a { padding: 3px 10px 3px 40px; min-height: 25px; font-size: 14px; line-height: 20px; border: 0; color: var(--skin-ink); }
+.experience .hospitality-links p { margin: 0; padding: 0 10px 10px 40px; font-size: 14px; line-height: 20px; }
+.experience .hospitality-links iframe { margin: 0 10px 10px 40px; width: calc(100% - 50px); height: 190px; border: 0; }
+.experience .scene-heading, .experience .gesture-hint, .experience .source-tags-toggle, .experience .tour-status { display: none; }
+.experience .viewer { inset: 0; }
+.experience .home-jump { position: absolute; left: 20px; bottom: 85px; top: auto; }
+.experience .home-jump button { height: 42px; min-width: 102px; padding: 0 20px; display: flex; justify-content: center; gap: 8px; border-radius: 25px; background: var(--skin-panel); color: var(--skin-ink); font-size: 12px; font-weight: 600; box-shadow: 0 1px 3px #0003; }
+.experience .control-zone { position: absolute; inset: auto 0 22px 15px; transform: none; width: auto; pointer-events: none; }
+.experience .controls { background: transparent; border: 1px solid transparent; border-radius: 24px; padding: 3px; gap: 4px; height: 44px; width: max-content; box-shadow: none; backdrop-filter: none; flex-wrap: nowrap; pointer-events: auto; }
+.experience .controls > button, .experience .floor-dock > button { height: 36px; width: 36px; min-width: 0; padding: 0; color: white; background: transparent; backdrop-filter: none; border: 0; border-radius: 0; gap: 0; filter: drop-shadow(0 1px 3px #0007); }
+.experience .controls > button > span, .experience .control-divider { display: none; }
+.experience .controls > button:hover, .experience .floor-dock > button:hover { color: #d9e8f7; }
+.experience .controls > button[aria-label='Scene gallery'] { order: 0; }
+.experience .controls > button[aria-label='Toggle guided tour'] { order: 1; }
+.experience .controls > button[aria-label='Toggle 3D model'] { order: 2; }
+.experience .controls > button[aria-label='View floor plan'] { order: 3; }
+.experience .controls > button[aria-label='Measurement mode'] { order: 5; }
+.experience .controls > button[aria-label='Previous highlight'], .experience .controls > button[aria-label='Next highlight'] { display: none; }
+.experience .controls > button[aria-label='Share this view'] { position: fixed; right: 95px; bottom: 26px; }
+.experience .controls > button[aria-label='View in VR'] { position: fixed; right: 55px; bottom: 26px; }
+.experience .controls > button[aria-label='Toggle fullscreen'] { position: fixed; right: 15px; bottom: 26px; }
+.experience .controls > button[aria-label='Help'] { position: fixed; left: 15px; bottom: 0; height: 20px; width: auto; font-size: 11px; }
+.experience .floor-dock { position: relative; order: 4; left: auto; bottom: auto; top: auto; }
+.experience .floor-dock > button span { font-size: 9px; position: absolute; top: 0; right: 0; }
+.experience .floor-popover { left: 0; bottom: 48px; }
+.experience .scene-gallery { position: absolute; bottom: 55px; left: 0; right: 15px; border-radius: 0; background: #002f6166; padding: 12px; }
+.experience .scene-gallery button { min-width: 150px; border-radius: 0; }
+@media(max-width:760px) {
+ .experience .brand { left: 20px; top: 20px; }
+ .experience .hilton-logo { width: 130px; height: 46px; }
+ .experience .brand-sub { font-size: 10px; }
+ .experience .navigation { width: 355px; }
+ .experience .control-zone { left: 10px; bottom: 22px; }
+ .experience .controls { gap: 0; }
+ .experience .controls > button { width: 29px; }
+ .experience .home-jump { left: 20px; bottom: 85px; }
+ .experience .controls > button[aria-label='Share this view'] { right: 68px; }
+ .experience .controls > button[aria-label='View in VR'] { right: 39px; }
+ .experience .controls > button[aria-label='Toggle fullscreen'] { right: 10px; }
+ .experience .controls > button[aria-label='Toggle 3D model'] { margin-right: 0; }
+ .experience .scene-gallery { width: calc(100vw - 20px); }
+}
+.experience .nav-intro h2 { max-width: none; }
+.experience .controls > button[aria-label='Help'] svg { display: none; }
+.experience .controls > button[aria-label='Help']::after { content: 'Help'; }
+
+.experience .nav-intro { height: 76px; min-height: 76px; padding: 10px 10px 8px; }
+.experience .nav-intro > span { display: block; line-height: 14px; }
+.experience .hospitality-links { display: block; }
+.experience .hospitality-links details { padding: 0; }
+.experience .hospitality-links summary { display: flex; align-items: center; gap: 10px; height: 45px; min-height: 45px; padding: 10px; list-style: none; }
+.experience .hospitality-links summary::-webkit-details-marker { display: none; }
+.experience .hospitality-links summary::before { display: none; }
+.experience .hospitality-links summary > svg:last-child:not(:first-child) { margin-left: auto; border: 2px solid currentColor; border-radius: 50%; padding: 1px; }
+.experience .discover-links[open] summary > svg:last-child { transform: rotate(90deg); }
+.experience .hospitality-links a { margin-top: 0; }
+.experience .social-icons { display: flex; gap: 15px; padding: 0 10px 12px 40px; }
+.experience .social-icons a { width: 38px; height: 38px; min-height: 38px; padding: 0; justify-content: center; border-radius: 50%; background: var(--skin-ink); color: white; }
+.experience .brand { width: 150px; height: 69px; overflow: hidden; }
+.experience .hilton-logo { position: absolute; width: 201px; height: 93px; max-width: none; left: -29px; top: -29px; }
+.experience .brand-sub { position: absolute; top: 53px; left: 0; width: 150px; text-align: center; }
+@media(max-width:760px) { .experience .brand { left: 20px; top: 22px; } }
+.experience .hospitality-links .discover-links summary::before,
+.experience .hospitality-links .social-links summary::before,
+.experience .hospitality-links .address-links summary::before { content: none; }
+.experience .brand-sub { margin: 0; }
+.experience .linkedin-mark { font-size: 21px; font-weight: 700; }
+.experience .control-zone { align-items: flex-start; }
+.experience .controls { justify-content: flex-start; }
+.experience .controls > button { min-height: 36px; }
+.experience .menu-toggle span { display: inline; }
+.experience .nav-scene span { font-size: 14px; line-height: 20px; }
+/* Content-sized dialogs; immersive viewers retain their full canvas. */
+.modal-backdrop { position: fixed; padding: 32px; background: #07192db8; backdrop-filter: blur(5px); }
+.modal:not(.panorama-fullscreen) { width: min(760px, calc(100vw - 64px)); max-width: none; min-height: 0; max-height: calc(100dvh - 64px); padding: 32px; border-radius: 0; background: #f8fafc; color: #002f61; }
+.modal:not(.panorama-fullscreen) h2 { font-size: 30px; line-height: 1.25; padding-right: 44px; margin-bottom: 24px; }
+.modal:not(.panorama-fullscreen) p { font-size: 16px; line-height: 1.75; color: #46566a; }
+.modal:not(.panorama-fullscreen) .modal-close { width: 44px; height: 44px; top: 16px; right: 16px; display: grid; place-items: center; background: #002f6110; color: #002f61; }
+.modal:has(.hotel-film), .modal:has(.hotspot-media) { width: min(960px, calc(100vw - 64px)); padding: 32px; }
+.hotel-film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: calc(100dvh - 180px); margin: 0; background: #07192d; }
+.hotspot-media { max-height: calc(100dvh - 200px); object-fit: contain; }
+@media(max-width:760px) {
+ .modal-backdrop { padding: 0; }
+ .modal:not(.panorama-fullscreen) { width: calc(100vw - 24px); height: auto; min-height: 0; max-height: calc(100dvh - 32px); padding: 24px; }
+ .modal:not(.panorama-fullscreen) h2 { font-size: 23px; padding-right: 40px; }
+ .modal:not(.panorama-fullscreen) .modal-close { top: 16px; right: 16px; }
+ .hotel-film { max-height: none; }
+}
+.experience .scene-gallery { max-width: none; width: calc(100vw - 30px); }
+.experience .floor-popover { max-height: min(480px, calc(100dvh - 130px)); overflow-y: auto; }
+.experience .floor-dock > button { width: 36px; height: 36px; min-height: 36px; display: flex; align-items: center; justify-content: center; }
+.experience .floor-dock > button span { top: -3px; right: -1px; }
+.experience .controls > button.is-on, .experience .floor-dock > button.is-on { color: #d9e8f7; }
+@media(max-width:760px) { .experience .floor-dock > button { width: 29px; min-width: 29px; } }
+.experience .floor-dock { z-index: 6; }
+.experience .controls > button { display: flex; align-items: center; justify-content: center; }
+.experience .controls > button[aria-label='Help'] { min-height: 20px; }
+.runtime-error { position: fixed; left: 50%; bottom: 85px; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 16px; max-width: min(680px, 90vw); padding: 18px 24px; background: #fff; color: #002f61; font-size: 14px; box-shadow: 0 4px 30px #0005; }
+.runtime-error button { flex-shrink: 0; }
+.experience .gallery-shell { position: absolute; bottom: 55px; left: 0; width: calc(100vw - 30px); pointer-events: auto; }
+.experience .gallery-shell .scene-gallery { position: static; width: 100%; padding: 12px 40px; pointer-events: auto; overscroll-behavior-x: contain; touch-action: pan-x; cursor: grab; }
+.scene-gallery img { -webkit-user-drag: none; user-select: none; }
+.scene-gallery button { user-select: none; }
+.experience .gallery-arrow { position: absolute; z-index: 2; top: 0; bottom: 0; width: 32px; background: #002f61d9; color: white; display: grid; place-items: center; }
+.gallery-back { left: 0; } .gallery-forward { right: 0; }
+.experience .gallery-arrow:disabled { opacity: .35; }
+@media(max-width:760px) { .experience .gallery-shell { width: calc(100vw - 20px); } }
+/* Measurement follows the reference overlay rather than a form dialog. */
+.measurement-panel { position: fixed; inset: 0; width: auto; padding: 0; transform: none; background: transparent; box-shadow: none; pointer-events: none; }
+.measurement-panel > div { margin: 0; }
+.measurement-panel button, .measurement-panel select { pointer-events: auto; }
+.measurement-floor { position: absolute; left: 20px; top: 24px; width: 84px; height: 78px; padding: 14px 16px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 7px; background: #002f61d9; color: white; border-radius: 4px; }
+.measurement-floor strong { font-size: 16px; }.measurement-floor span { font-size: 11px; }
+.measurement-panel .measurement-actions { position: absolute; right: 20px; top: 26px; display: flex; gap: 8px; }
+.measurement-panel .measurement-actions button { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: #002f61b3; color: white; display: grid; place-items: center; }
+.measurement-panel .measurement-add { position: absolute; left: 50%; bottom: 86px; transform: translateX(-50%); width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: #002f61; color: white; display: grid; place-items: center; box-shadow: 0 2px 10px #0004; }
+.measurement-panel .measurement-settings { position: absolute; right: 20px; top: 72px; width: 230px; padding: 16px; background: #002f61ed; color: white; display: flex; flex-direction: column; align-items: stretch; gap: 12px; pointer-events: auto; border-radius: 3px; }
+.measurement-settings label { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.measurement-panel .measurement-settings button { display: flex; align-items: center; gap: 10px; color: white; background: transparent; border: 1px solid #fff4; }
+.measurement-panel .measurement-instruction { position: absolute; top: 32%; left: 50%; transform: translateX(-50%); max-width: 230px; font-size: 16px; line-height: 22px; text-align: center; color: white; text-shadow: 0 1px 5px #000; }
+body:has(.measurement-panel) .experience .header { visibility: hidden; }
+.experience .controls > button[data-tooltip] { position: relative; }
+.experience .controls > button[data-tooltip]:hover::after,
+.experience .controls > button[data-tooltip]:focus-visible::after { content: attr(data-tooltip); position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%); padding: 8px 10px; background: #002f61ed; color: white; font-size: 12px; white-space: nowrap; filter: none; }
+
+/* Guided tour shares the point strip; progress belongs to the active card. */
+.tour-strip { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 10px 16px; background: #f5f8fcf2; color: #002f61; backdrop-filter: blur(12px); }
+.tour-strip-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.tour-strip-title > span { font-size: 11px; white-space: nowrap; color: #62758a; }
+.tour-strip-title > span:first-child { letter-spacing: 1px; }
+.tour-strip-title strong { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tour-strip-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.tour-strip-controls button { height: 30px; min-width: 30px; display: flex; justify-content: center; align-items: center; color: #002f61; background: #002f610c; }
+.tour-strip-controls .tour-strip-play { gap: 6px; padding: 0 12px; background: #002f61; color: white; font-size: 12px; }
+.tour-strip-countdown { min-width: 70px; margin: 0 6px; font-size: 11px; color: #62758a; }
+.experience .gallery-shell.has-tour .gallery-arrow { top: 50px; }
+.scene-gallery .scene-tour-progress { position: absolute; bottom: 0; left: 0; width: 100%; height: 5px; border: 0; appearance: none; background: #ffffff4d; }
+.scene-tour-progress::-webkit-progress-bar { background: #ffffff4d; }
+.scene-tour-progress::-webkit-progress-value { background: #fff; transition: width .1s linear; }
+.scene-tour-progress::-moz-progress-bar { background: #fff; }
+.experience .scene-gallery button.current { border-color: #fff; box-shadow: inset 0 0 0 1px #fff; }
+.experience .scene-gallery button.current img { filter: brightness(1); }
+@media(max-width:760px) {
+ .tour-strip { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+ .tour-strip-title { width: 100%; }
+ .tour-strip-title strong { flex: 1; }
+ .tour-strip-controls { width: 100%; }
+ .tour-strip-countdown { margin-left: auto; }
+ .experience .gallery-shell.has-tour .gallery-arrow { top: 76px; }
+}
+
+/* Dialogs sit above measurement controls and the VR exit button. */
+.modal-backdrop { z-index: 50; }
+
+/* Cardboard setup sits inside the existing Hilton VR dialog. */
+.cardboard-setup { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; margin-top:24px; }
+.cardboard-demo { position:relative; min-height:350px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 24px 24px; background:#e9eff5; color:#002f61; overflow:hidden; }
+.cardboard-demo-label { position:absolute; top:20px; left:24px; font-size:10px; letter-spacing:1.6px; font-weight:600; }
+.cardboard-phone { width:260px; height:126px; padding:9px 17px; background:#102b45; border:2px solid #51677a; border-radius:18px; box-shadow:0 12px 24px #002f6120; animation:cardboard-insert 5s ease-in-out infinite; z-index:1; }
+.cardboard-screen { display:flex; height:100%; background:#000; overflow:hidden; border-radius:5px; }
+.cardboard-eye { position:relative; width:50%; display:grid; place-items:center; overflow:hidden; border-right:2px solid #102b45; }
+.cardboard-eye:last-child { border:0; }
+.cardboard-eye img { width:100%; height:100%; object-fit:cover; clip-path:ellipse(48% 49%); }
+.cardboard-eye span { position:absolute; color:white; font-size:16px; text-shadow:0 1px 3px #000; }
+.cardboard-viewer { width:100%; max-width:330px; margin-top:10px; flex-shrink:0; }
+.cardboard-demo-note { margin-top:10px; font-size:11px; color:#536b83; }
+.cardboard-requirement { font-size:10px; font-weight:700; letter-spacing:1.3px; color:#002f61; }
+.cardboard-instructions > p { font-size:17px; line-height:1.5; margin:12px 0 20px; }
+.cardboard-instructions ol { list-style:none; counter-reset:cardboard-step; padding:0; margin:0 0 24px; display:grid; gap:17px; }
+.cardboard-instructions li { position:relative; padding-left:40px; counter-increment:cardboard-step; }
+.cardboard-instructions li::before { content:counter(cardboard-step); position:absolute; left:0; top:0; width:27px; height:27px; border:1px solid #b5c4d4; border-radius:50%; display:grid; place-items:center; font-size:12px; color:#002f61; }
+.cardboard-instructions strong { display:block; font-size:14px; color:#002f61; }
+.cardboard-instructions li span { display:block; margin-top:5px; font-size:12px; line-height:1.5; color:#536b83; }
+.cardboard-guide { display:flex; align-items:center; gap:5px; margin-top:16px; font-size:12px; color:#002f61; }
+.reference-modal .cardboard-compatibility { font-size:12px; line-height:1.6; color:#536b83; border-top:1px solid #d7e0e9; padding-top:18px; margin:24px 0 0; }
+@keyframes cardboard-insert { 0%,20%,100% { transform:translateY(-5px); } 50%,75% { transform:translateY(22px) scale(.96); } }
+@media(prefers-reduced-motion:reduce) { .cardboard-phone { animation:none; } }
+@media(max-width:760px) {
+ .cardboard-setup { grid-template-columns:1fr; gap:22px; margin-top:16px; }
+ .cardboard-demo { min-height:280px; padding:36px 20px 16px; }
+ .cardboard-phone { width:230px; height:110px; }
+ .cardboard-viewer { max-width:270px; }
+ .cardboard-instructions .solid-button { width:100%; }
+}
+@media(max-height:500px) and (orientation:landscape) { .cardboard-setup { grid-template-columns:1fr 1fr; gap:20px; }.cardboard-demo { min-height:270px; } }
+
+.modal.dialog-compact:not(.panorama-fullscreen) { width: min(520px, calc(100vw - 64px)); }
+.modal.dialog-media:not(.panorama-fullscreen) { width: min(800px, calc(100vw - 64px)); }
+.modal.dialog-compact:not(.panorama-fullscreen) h2,
+.modal.dialog-media:not(.panorama-fullscreen) h2 { font-size: 24px; margin-bottom: 16px; }
+.dialog-media .hotspot-media, .dialog-media > video { width: 100%; max-height: min(400px, 50dvh); object-fit: contain; }
+@media(max-width:760px) {
+ .modal.dialog-compact:not(.panorama-fullscreen), .modal.dialog-media:not(.panorama-fullscreen) { width: calc(100vw - 24px); }
+}
+
+/* Toolbar icons share one visual size and state treatment. */
+.experience .controls > button, .experience .floor-dock > button { border-radius: 50%; }
+.experience .controls > button > svg, .experience .floor-dock > button > svg { width: 20px; height: 20px; stroke-width: 2; }
+.experience .controls > button:hover, .experience .floor-dock > button:hover, .experience .controls > button.is-on, .experience .floor-dock > button.is-on { background: transparent; color: #d9e8f7; }
+.experience .controls > button[aria-label="Help"] { background: transparent; border-radius: 0; }
+
+.experience .floor-popover > button > span { display: inline; }

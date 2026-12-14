@@ -1,4 +1,4 @@
-import { createTour, initialTourState, type TourState, type Tour } from '../../experience';
+import { createTour, initialTourState, tourReadyStatus, type TourState, type Tour } from '../../experience';
 import '../../styles.css';
 const root = document.getElementById('root');
 if (!root) throw new Error('The root element is missing');
@@ -25,9 +25,11 @@ function update(state: TourState) {
   get('.scene').setAttribute('aria-busy', String(state.phase === 'loading'));
   get('[data-loading]').hidden = state.phase === 'ready'; text('[data-message]', state.message);
   get('[data-action="retry"]').hidden = state.phase !== 'error';
-  const mode = get<HTMLButtonElement>('[data-action="mode"]'); const modeIcon = document.createElement('span'); modeIcon.setAttribute('aria-hidden', 'true'); modeIcon.textContent = state.mode === 'Panorama' ? '◇' : '◎'; mode.replaceChildren(modeIcon, document.createTextNode(state.mode === 'Panorama' ? 'Floorplan' : 'Panorama')); mode.setAttribute('aria-label', state.mode === 'Panorama' ? 'Switch to Floorplan' : 'Switch to Panorama'); mode.disabled = state.phase !== 'ready';
+  const mode = get<HTMLButtonElement>('[data-action="mode"]'); const modeIcon = document.createElement('span'); modeIcon.setAttribute('aria-hidden', 'true'); modeIcon.textContent = state.mode === 'Panorama' ? '◇' : '◎'; mode.replaceChildren(modeIcon, document.createTextNode(state.mode === 'Panorama' ? 'Top view' : 'Panorama')); mode.setAttribute('aria-label', state.mode === 'Panorama' ? 'Switch to Top view' : 'Switch to Panorama'); mode.disabled = state.phase !== 'ready';
   get('[data-notice]').hidden = !state.notice; text('[data-notice] span', state.notice);
-  text('[data-status]', state.phase === 'ready' ? `Ready. ${state.mode} view.` : '');
+  const status = get('[data-status]');
+  status.className = state.returnToAgent && state.phase === 'ready' ? 'tour-agent-hint' : 'sr-only';
+  status.textContent = tourReadyStatus(state);
   get('[data-action="spaces"]').setAttribute('aria-expanded', String(state.catalogOpen));
   const catalog = get('[data-catalog]'); catalog.hidden = !state.catalogOpen;
   if (!state.catalogOpen) return;

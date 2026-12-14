@@ -295,8 +295,8 @@ test("empty directory is a successful API result, not a scene success", async ()
 test("signed selections reject tampering, expiry, and a handle from another process", () => {
   let now = 1000;
   const selections = createSelectionStore("fixture-team", () => now);
-  const handle = selections.issue("fixture-vr");
-  assert.equal(selections.verify(handle), "fixture-vr");
+  const handle = selections.issue("fixture-vr", "Fixture tour");
+  assert.deepEqual(selections.verify(handle), { resourceCode: "fixture-vr", name: "Fixture tour" });
   assert.throws(() => selections.verify(`${handle}x`), StarterError);
   assert.throws(() => selections.verify("fixture-vr"), StarterError);
   assert.throws(
@@ -341,6 +341,25 @@ test("local HTTP route only resolves Work for a server-listed selection; secrets
           body: JSON.stringify({ sceneHandle: handle }),
         });
         assert.equal(resolved.status, 200);
+        const confirmation = `${local}/api/team/confirmed-scene?flow=agent-flow`;
+        assert.deepEqual(await (await fetch(confirmation)).json(), { data: null });
+        const publish = (sceneHandle: string, origin = local) => fetch(confirmation, {
+          method: "POST",
+          headers: { "content-type": "application/json", origin },
+          body: JSON.stringify({ sceneHandle }),
+        });
+        assert.equal((await publish(handle, "https://outside.example")).status, 403);
+        assert.equal((await publish("not-listed")).status, 403);
+        assert.deepEqual(await (await publish(handle)).json(), { data: { confirmed: true } });
+        const selection = (await (await fetch(confirmation)).json()).data;
+        assert.equal(selection.name, directory.data.list[0].name);
+        assert.equal(selection.resourceCode, directory.data.list[0].resourceCode);
+        assert.deepEqual(await (await fetch(`${local}/api/team/confirmed-scene?flow=another-flow`)).json(), { data: null });
+        assert.equal((await fetch(`${local}/api/team/work`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ sceneHandle: selection.sceneHandle }),
+        })).status, 200);
         const body = await resolved.text();
         assert.ok(body.includes('"work"'));
         for (const exposed of [
@@ -451,4 +470,55 @@ test("runtime configuration rejects credential-bearing gateway URLs and malforme
       return true;
     }
   );
+});
+
+test("case switching verifies the signed selection and loads only the Team's own Work and tags", async () => {
+  await fixture(async (origin, requests) => {
+    await localServer(baseConfig, createGateway({ ...baseConfig, gateway: origin }), async local => {
+      const send = (slug: string, body: object, from = local) => fetch(local + "/api/case/" + slug, {
+        method: "POST", headers: { "content-type": "application/json", origin: from }, body: JSON.stringify(body),
+      });
+      const park = "park-facilities/tour";
+      assert.equal((await send(park, { resourceCode: "other" })).status, 400);
+      assert.equal((await send(park, { sceneHandle: "invalid" })).status, 403);
+      assert.equal((await send(park, {}, "https://outside.example")).status, 403);
+      assert.equal((await send("unregistered/work", {})).status, 404);
+      assert.equal(requests.length, 0);
+      const response = await fetch(local + "/api/team/vrs");
+      const {sceneHandle} = (await response.json()).data.list[0];
+      const tour = await send(park, {sceneHandle});
+      assert.equal(tour.status, 200);
+      assert.equal(tour.headers.get("cache-control"), "no-store");
+      const {data} = await tour.json();
+      assert.equal(data.work.resource_code, "fixture-vr +");
+      assert.equal(data.labels.tagList[0].id, "own-tag");
+      assert.deepEqual(requests.slice(-2).map(req => [req.path, req.resource, req.authorization]), [
+        ["/open/v3/vr/info", "fixture-vr +", fakeToken],
+        ["/open/v4/custom/hot/list", "fixture-vr +", fakeToken],
+      ]);
+      assert.equal((await send("factory-equipment/work", {sceneHandle, url: origin})).status, 400);
+    });
+  }, (path, response) => {
+    if (path === "/open/v3/vr/info") response.end(JSON.stringify({ code: 0, data: { resource_code: "fixture-vr +", observers: [{}] } }));
+    else if (path === "/open/v4/custom/hot/list") response.end(JSON.stringify({ code: 0, data: {tagList: [{id: "own-tag"}]} }));
+    else return false;
+    return true;
+  });
+});
+
+test("the picker can request inactive VRs for the authorized Team without changing the default query", async () => {
+  await fixture(async (origin, requests) => {
+    await localServer(baseConfig, createGateway({ ...baseConfig, gateway: origin }), async (local) => {
+      for (const filter of ['', '&active=0']) {
+        const res = await fetch(local + '/api/team/vrs?page=2&pageSize=24&source=other' + filter);
+        assert.equal(res.status, 200);
+        const request = requests.at(-1)!;
+        assert.equal(request.path, '/open/v3/custom/search');
+        assert.equal(request.authorization, fakeToken);
+        assert.deepEqual(JSON.parse(request.body), {
+          source: baseConfig.teamSource, page: 2, page_size: 24, ...(filter ? {is_active: 0} : {}),
+        });
+      }
+    });
+  });
 });

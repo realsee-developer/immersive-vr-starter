@@ -1,0 +1,623 @@
+:root {
+  --navy: #002f61;
+  --paper: #ffffff;
+  --gold: #d9e8f7;
+}
+.experience {
+  background: #002f61;
+}
+.header {
+  top: 30px;
+  left: 42px;
+  right: 38px;
+}
+.is-cover .brand {
+  color: #002f61;
+  text-shadow: none;
+}
+.menu-toggle {
+  border-radius: 50px;
+  background: #ffffff;
+  color: #002f61;
+  letter-spacing: 1px;
+  padding: 14px 20px;
+}
+.menu-toggle.selected {
+  background: #d9e8f7;
+  color: #002f61;
+}
+.language {
+  color: white;
+  background: #002f614a;
+}
+.cover-footer {
+  bottom: 29px;
+  left: 42px;
+  right: 38px;
+  color: #002f61;
+  font-size: 7px;
+  letter-spacing: 1.2px;
+}
+.cover-footer > button {
+  position: absolute;
+  left: 36%;
+  color: #002f61;
+  font-size: 9px;
+}
+.cover-footer .powered {
+  color: #ffffff80;
+}
+.cover-footer .powered b {
+  color: #fff;
+}
+.footer-edition {
+  color: #647080;
+  font-size: 6px;
+}
+.navigation {
+  background: #fffffff5;
+  color: #002f61;
+  border-radius: 9px;
+  right: 38px;
+  top: 96px;
+}
+.nav-intro h2 {
+  font-size: 34px;
+}
+.nav-row {
+  border-color: #002f6117;
+}
+.nav-row:hover {
+  background: #d9e8f733;
+}
+.nav-contact,
+.nav-footer {
+  border-color: #002f6117;
+}
+.nav-scene.active {
+  background: #d9e8f755;
+}
+.controls {
+  border-radius: 40px;
+  background: #ffffffed;
+  padding: 6px 10px;
+  border-color: #ffffff88;
+  color: #002f61;
+}
+.controls button {
+  border-radius: 24px;
+}
+.controls .is-on {
+  color: #002f61;
+  background: #d9e8f7;
+}
+.floor-dock > button {
+  border-radius: 24px;
+  background: #002f6140;
+}
+.experience-chapters {
+  position: absolute;
+  right: 38px;
+  top: 126px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #fff;
+}
+.experience-chapters-label {
+  font-size: 7px;
+  letter-spacing: 2px;
+  color: #ffffff80;
+  margin-bottom: 3px;
+  text-align: right;
+}
+.experience-chapters > button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid #ffffff3b;
+  border-radius: 30px;
+  background: #002f6140;
+  backdrop-filter: blur(8px);
+  font-size: 10px;
+  min-width: 158px;
+  text-align: left;
+}
+.experience-chapters > button span {
+  font-size: 7px;
+  color: #ffffff78;
+}
+.experience-chapters > button svg {
+  margin-left: auto;
+}
+.experience-chapters > button.is-current {
+  background: #d9e8f7;
+  color: #002f61;
+  border-color: #d9e8f7;
+}
+.experience-chapters > button.is-current span {
+  color: #002f6180;
+}
+.is-entered .vignette {
+  background: linear-gradient(
+    180deg,
+    #002f6126,
+    transparent 35%,
+    #002f611a 65%,
+    #002f61bf
+  );
+}
+.load-screen {
+  background: #002f61f5;
+}
+.solid-button {
+  border-radius: 30px;
+  background: #002f61;
+}
+.modal {
+  border-radius: 12px;
+}
+.scene-heading h1 {
+  font-size: 43px;
+}
+.scene-heading .eyebrow {
+  color: #d9e8f7;
+}
+.scene-gallery {
+  border-radius: 12px;
+  background: #002f61b8;
+}
+.scene-gallery > button {
+  border-radius: 6px;
+}
+.floor-popover {
+  border-radius: 12px;
+}
+.gallery-dot {
+  background: #d9e8f7;
+}
+@media (max-width: 760px) {
+  .experience.is-cover {
+    min-height: 720px;
+    overflow-y: auto;
+  }
+  .is-cover .cover-image {
+    left: 0;
+    top: 51%;
+  }
+  .is-cover .vignette {
+    left: 0;
+    top: 51%;
+  }
+  .header {
+    left: 24px;
+    right: 24px;
+    top: 23px;
+  }
+  .is-cover .language {
+    color: #002f61;
+    background: transparent;
+  }
+  .menu-toggle {
+    min-width: 0;
+    border: 1px solid #002f6126;
+    padding: 10px 12px;
+    font-size: 9px;
+  }
+  .menu-toggle > span {
+    display: none;
+  }
+  .cover-footer {
+    left: 25px;
+    right: 24px;
+    bottom: 22px;
+    color: #ffffff85;
+    font-size: 5px;
+  }
+  .footer-edition {
+    display: none;
+  }
+  .cover-footer > button {
+    color: #ffffff85;
+    left: 46%;
+    font-size: 8px;
+  }
+  .cover-footer .powered {
+    font-size: 7px;
+  }
+  .navigation {
+    right: 24px;
+    width: calc(100% - 48px);
+    top: 85px;
+  }
+  .experience-chapters {
+    right: 24px;
+    top: 120px;
+    gap: 6px;
+  }
+  .experience-chapters-label {
+    font-size: 6px;
+  }
+  .experience-chapters > button {
+    font-size: 8px;
+    min-width: 122px;
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .scene-heading h1 {
+    font-size: 32px;
+  }
+  .controls {
+    padding: 5px 9px;
+  }
+}
+
+/* Hilton Hotels & Resorts inspired visual layer. */
+.header {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 108px;
+  padding: 18px 42px;
+  background: white;
+  color: #002f61;
+  border-bottom: 1px solid #e3e8ec;
+}
+.hilton-logo {
+  width: 120px;
+  height: 52px;
+  object-fit: contain;
+}
+.brand {
+  gap: 6px;
+  text-shadow: none;
+}
+.brand-sub {
+  color: #002f61;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+.language {
+  color: #002f61;
+  background: transparent;
+}
+.menu-toggle {
+  border: 1px solid #002f61;
+  border-radius: 4px;
+}
+.is-cover .cover-image,
+.is-cover .vignette {
+  top: 108px;
+}
+.navigation {
+  top: 119px;
+  border-radius: 4px;
+}
+.nav-intro h2 {
+  font-size: 28px;
+  font-weight: 500;
+}
+.controls {
+  border-radius: 5px;
+}
+.controls button {
+  border-radius: 4px;
+}
+.experience-chapters > button {
+  border-radius: 4px;
+  font-size: 12px;
+}
+.experience-chapters-label {
+  font-size: 9px;
+}
+.scene-heading .eyebrow {
+  color: white;
+}
+.scene-heading {
+  top: 143px;
+}
+@media (max-width: 760px) {
+  .header {
+    height: 92px;
+    padding: 14px 24px;
+  }
+  .hilton-logo {
+    width: 98px;
+    height: 40px;
+  }
+  .is-cover .cover-image,
+  .is-cover .vignette {
+    top: 53%;
+  }
+  .navigation {
+    top: 103px;
+  }
+  .experience-chapters {
+    top: 115px;
+  }
+  .experience-chapters > button {
+    font-size: 9px;
+  }
+  .scene-heading {
+    top: 119px;
+    max-width: 190px;
+  }
+  .scene-heading h1 {
+    font-size: 28px;
+  }
+}
+.is-cover .vignette {
+  background: linear-gradient(
+    180deg,
+    transparent 20%,
+    #002f6126 42%,
+    #001b3bbf 78%,
+    #001b3bed 100%
+  );
+}
+.hospitality-links details {
+  border-top: 1px solid #002f6120;
+  padding: 17px 8px;
+  font-size: 13px;
+}
+.hospitality-links summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.hospitality-links a {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 15px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.hospitality-links p {
+  margin-top: 15px;
+  color: #505967;
+  line-height: 1.6;
+}
+.hospitality-links iframe {
+  width: 100%;
+  height: 180px;
+  border: 0;
+  margin-top: 15px;
+}
+.hotel-film {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+  margin: 25px 0 10px;
+}
+.reference-modal {
+  max-width: 760px;
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+.reference-modal h2 {
+  font-size: 28px;
+  padding-right: 28px;
+}
+.reference-modal p {
+  margin-top: 18px;
+}
+.hotspot-media {
+  display: block;
+  width: 100%;
+  margin: 22px 0;
+  border-radius: 4px;
+}
+.panorama-media {
+  width: 100%;
+  height: 360px;
+  margin-top: 24px;
+  touch-action: none;
+  cursor: grab;
+  background: #002f61;
+}
+.source-tag-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+}
+.source-tag-list button {
+  text-align: left;
+  padding: 15px;
+  color: #002f61;
+  border: 1px solid #dde5ed;
+  border-radius: 4px;
+}
+.source-tag-list small {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  color: #647080;
+}
+.measurement-panel {
+  position: fixed;
+  z-index: 25;
+  left: 50%;
+  top: 125px;
+  transform: translateX(-50%);
+  width: min(550px, 90vw);
+  padding: 16px 20px;
+  background: white;
+  color: #002f61;
+  border-radius: 4px;
+  box-shadow: 0 8px 40px #001b3b40;
+  font:
+    13px Arial,
+    sans-serif;
+}
+.measurement-panel > div {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  align-items: center;
+}
+.measurement-panel select {
+  background: white;
+  color: #002f61;
+  border: 1px solid #d4deea;
+  padding: 8px;
+}
+.measurement-panel button {
+  padding: 9px;
+  border: 1px solid #d4deea;
+  border-radius: 4px;
+}
+.exit-vr {
+  position: fixed;
+  z-index: 40;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 22px;
+  border-radius: 4px;
+  color: #002f61;
+  background: white;
+}
+.is-vr .header,
+.is-vr .scene-heading,
+.is-vr .experience-chapters,
+.is-vr .control-zone,
+.is-vr .floor-dock,
+.is-vr .home-jump,
+.is-vr .source-tags-toggle {
+  display: none;
+}
+.home-jump {
+  position: absolute;
+  left: 42px;
+  bottom: 160px;
+  z-index: 4;
+}
+.home-jump button,
+.source-tags-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  color: #002f61;
+  background: white;
+  border-radius: 4px;
+  font-size: 11px;
+}
+.source-tags-toggle {
+  position: absolute;
+  left: 42px;
+  bottom: 212px;
+  z-index: 4;
+}
+.source-tags-toggle > span {
+  font-size: 9px;
+  padding: 3px 5px;
+  background: #e8f0f7;
+  border-radius: 3px;
+}
+.controls {
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: calc(100vw - 48px);
+}
+@media (max-width: 760px) {
+  .controls {
+    width: 348px;
+    gap: 1px;
+    padding: 5px;
+  }
+  .controls button {
+    padding: 10px 11px;
+  }
+  .control-divider {
+    display: none;
+  }
+  .home-jump {
+    left: 24px;
+    bottom: 178px;
+  }
+  .source-tags-toggle {
+    left: 24px;
+    bottom: 225px;
+  }
+  .home-jump button,
+  .source-tags-toggle {
+    font-size: 9px;
+    padding: 10px 12px;
+  }
+  .measurement-panel {
+    top: 104px;
+  }
+  .measurement-panel > div {
+    gap: 4px;
+  }
+  .measurement-panel button {
+    padding: 7px;
+    font-size: 11px;
+  }
+  .panorama-media {
+    height: 250px;
+  }
+}
+@media (min-width: 761px) {
+  .control-zone {
+    width: max-content;
+    max-width: calc(100vw - 60px);
+  }
+  .controls {
+    width: max-content;
+    flex-wrap: nowrap;
+  }
+}
+@media (max-width: 760px) {
+  .floor-dock {
+    bottom: 282px;
+  }
+}
+.solid-button {
+  border-radius: 4px;
+}
+
+/* Immersive welcome restored from the first version. */
+.experience.is-cover { min-height: 100dvh; color: white; overflow: hidden; }
+.is-cover .cover-image { inset: 0; filter: brightness(.88); background-position: center; }
+.is-cover .vignette { inset: 0; background: linear-gradient(90deg, #081b35a8 0%, #081b3525 65%), linear-gradient(0deg, #081b358c, transparent 55%); }
+.is-cover .header { background: transparent; border: 0; }
+.is-cover .brand, .is-cover .brand-sub, .is-cover .language { color: white; }
+.is-cover .hilton-logo { filter: brightness(0) invert(1); }
+.is-cover .menu-toggle { border-color: #ffffff60; background: #ffffff12; color: white; backdrop-filter: blur(8px); }
+.is-cover .welcome-copy h1 { font-family: Georgia, "Times New Roman", serif; }
+.is-cover .welcome-copy h1 em { color: white; }
+.is-cover .welcome-copy > .eyebrow { color: #ffffffbc; }
+.is-cover .play-button { color: white; }
+.is-cover .cover-footer, .is-cover .cover-footer > button,
+.is-cover .cover-footer .powered, .is-cover .cover-footer .powered b { color: #ffffffb8; }
+@media (max-width: 760px) {
+  .is-cover .welcome-play { left: 50%; top: 35%; transform: translateX(-50%); }
+  .is-cover .welcome-copy { left: 24px; bottom: 15%; right: 24px; }
+  .is-cover .welcome-copy h1 { font-size: 48px; }
+}
+
+/* Float the brand and menu above a full-bleed tour, like the reference. */
+.is-entered .header { background: transparent; border: 0; pointer-events: none; }
+.is-entered .header button { pointer-events: auto; }
+.is-entered .hilton-logo { filter: brightness(0) invert(1); }
+.is-entered .brand-sub, .is-entered .language { color: white; text-shadow: 0 1px 8px #0009; }
+.is-entered .menu-toggle { background: #002f61c9; color: white; border: 1px solid #ffffff66; backdrop-filter: blur(12px); }
+.is-entered .viewer { inset: 0; }
+.is-entered .scene-heading { top: 138px; }
+.panorama-fullscreen { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; border-radius: 0; padding: 0; overflow: hidden; background: #07172c; color: white; }
+.panorama-fullscreen h2 { position: absolute; top: 24px; left: 28px; right: 85px; z-index: 2; margin: 0; font-size: 22px; text-shadow: 0 2px 8px #000; pointer-events: none; }
+.panorama-fullscreen .modal-close { z-index: 3; background: #002f61b3; color: white; border-radius: 50%; width: 44px; height: 44px; top: 18px; right: 20px; }
+.panorama-fullscreen .panorama-media { width: 100%; height: 100%; border-radius: 0; touch-action: none; }
+.panorama-fullscreen > p { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; pointer-events: none; text-shadow: 0 1px 8px #000; }
+@media(max-width:760px) { .panorama-fullscreen h2 { font-size: 18px; top: 26px; left: 20px; } .is-entered .scene-heading { top: 118px; } }
+
+.panorama-fullscreen .panorama-media { margin: 0; }
+.source-tag-list button { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 14px; text-align: left; }
+.source-tag-thumbnail { width: 64px; height: 48px; object-fit: cover; border-radius: 3px; }
+.source-tag-list button:not(:has(img)) > span { grid-column: 2; }
+@media(max-width:760px) { .source-tag-list button { grid-template-columns: 56px 1fr; gap: 10px; } .source-tag-list button small { grid-column: 2; } .source-tag-thumbnail { width: 56px; } }

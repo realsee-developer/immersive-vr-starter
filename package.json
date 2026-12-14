@@ -7,6 +7,7 @@
     "node": ">=24 <25"
   },
   "scripts": {
+    "export:case": "node --env-file-if-exists=.env scripts/export-case.ts",
     "configure": "node scripts/configure-device.ts",
     "dev": "node scripts/dev.mjs",
     "typecheck": "vue-tsc --noEmit && tsc --noEmit -p tsconfig.server.json",

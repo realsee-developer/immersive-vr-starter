@@ -1,0 +1,64 @@
+--- a/package/libs/MeasurePlugin/Controller.js
++++ b/package/libs/MeasurePlugin/Controller.js
+@@ -175,6 +175,7 @@
+           if (this.pointSelector.actionIfNoIntersection = "virtualPoint", t.removeFromParent(), this.group.addIfNotExists(i), i.setStyle(D(g({}, this.lineStyle), { dashed: !0, cssStyle: "pointer-events: none;" })), i.setPoints([e.points.at(-1), d.point]), d.isAdsorbed)
+             o.removeFromParent(), c.removeFromParent(), a.removeFromParent(), r = null, h = !1;
+           else {
++            this.group.addIfNotExists(o, c, a);
+             const m = e.points.at(-1);
+             if (Math.abs(d.point.y - m.y) > 0.2) {
+               const L = new y.Vector3(d.point.x, m.y, d.point.z);
+@@ -203,11 +204,10 @@
+                 cssStyle: "pointer-events: none; opacity: 0.5;"
+               })), o.setPoints([m, L]), c.setPoints([L, d.point]), a.position.copy(L), r = L.clone(), h = !0;
+             }
+-            this.group.addIfNotExists(o, c, a);
+           }
+         if (e.points.length >= 2) {
+           const m = [...e.points, d.point];
+-          z(m) ? (n.setStyle(g({}, this.polygonStyle)), n.setPoints(m), this.group.addIfNotExists(n)) : n.removeFromParent();
++          z(m) ? (this.group.addIfNotExists(n), n.setStyle(g({}, this.polygonStyle)), n.setPoints(m)) : n.removeFromParent();
+         }
+       }, E = (d) => {
+         if (!d)
+@@ -321,7 +321,7 @@
+      */
+     s(this, "cancel", () => {
+       var e;
+-      this.currentEndReason = "escape", (e = this.currentMeasureMesh) == null || e.removeFromParent(), this.pointSelector.disable();
++      this.currentEndReason = "escape", e = this.currentMeasureMesh, this.pointSelector.disable(), e == null || e.removeFromParent();
+     });
+     /**
+      * @description 撤销上一步
+--- a/package/dist/index.js
++++ b/package/dist/index.js
+@@ -28995,6 +28995,7 @@
+           if (this.pointSelector.actionIfNoIntersection = "virtualPoint", i.removeFromParent(), this.group.addIfNotExists(s), s.setStyle(ue(F({}, this.lineStyle), { dashed: !0, cssStyle: "pointer-events: none;" })), s.setPoints([e.points.at(-1), C.point]), C.isAdsorbed)
+             r.removeFromParent(), a.removeFromParent(), l.removeFromParent(), c = null, h = !1;
+           else {
++            this.group.addIfNotExists(r, a, l);
+             const E = e.points.at(-1);
+             if (Math.abs(C.point.y - E.y) > 0.2) {
+               const L = new b.Vector3(C.point.x, E.y, C.point.z);
+@@ -29023,11 +29024,10 @@
+                 cssStyle: "pointer-events: none; opacity: 0.5;"
+               })), r.setPoints([E, L]), a.setPoints([L, C.point]), l.position.copy(L), c = L.clone(), h = !0;
+             }
+-            this.group.addIfNotExists(r, a, l);
+           }
+         if (e.points.length >= 2) {
+           const E = [...e.points, C.point];
+-          ty(E) ? (o.setStyle(F({}, this.polygonStyle)), o.setPoints(E), this.group.addIfNotExists(o)) : o.removeFromParent();
++          ty(E) ? (this.group.addIfNotExists(o), o.setStyle(F({}, this.polygonStyle)), o.setPoints(E)) : o.removeFromParent();
+         }
+       }, v = (C) => {
+         if (!C)
+@@ -29141,7 +29141,7 @@
+      */
+     f(this, "cancel", () => {
+       var e;
+-      this.currentEndReason = "escape", (e = this.currentMeasureMesh) == null || e.removeFromParent(), this.pointSelector.disable();
++      this.currentEndReason = "escape", e = this.currentMeasureMesh, this.pointSelector.disable(), e == null || e.removeFromParent();
+     });
+     /**
+      * @description 撤销上一步

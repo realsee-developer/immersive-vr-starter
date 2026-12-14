@@ -1,0 +1,54 @@
+{
+  "equipment": {
+    "slug": "factory-equipment",
+    "entry": "main.tsx",
+    "title": "Equipment inventory",
+    "verify": "Open Sodium sulfate plant. Verify all six projected labels, search, category and inspection filters, Take me there, checklist, notes, inspection summary and register matching. Check that inspection and matching states remain separate.",
+    "team": "If the customer has a register, start with it. Without a register, offer a draft from visible equipment in the selected scene. Use only authorized imagery and tools. Get approval for any external image processing or charges first. Inspect the actual viewpoints, group duplicate sightings and record candidate names, capture indexes and directions. Verify the angle convention using a visible landmark. Leave uncertain locations blank. Never invent asset IDs, serial numbers or inspection results. Use clearly marked provisional IDs for new candidates.\n\nUse Match equipment to import a local CSV with id,name,category,location,description,panoIndex,yaw,pitch. Use zero-based capture indexes and angles in degrees. Show the customer each proposed marker in the scene for confirmation or correction before inspection. Keep unlocated entries separate. Never copy the plant anchors. Verify the checklist, notes and summary on the confirmed equipment."
+  },
+  "park": {
+    "slug": "park-facilities",
+    "entry": "src/frameworks/react/main.tsx",
+    "title": "Park inspection in VR",
+    "verify": "Open the Regional Park and check its live markers, facility search, filters, inspections, notes and the five original views including Visitor Trail, Bushcare and Safety Quiz.",
+    "team": "Verify the selected scene's own Hot V4 tags. If the app lacks tag access or there are no tags, explain which features require them. Do not use the original park inventory or invent priorities."
+  },
+  "hotel": {
+    "slug": "hospitality-vr",
+    "entry": "src/main.tsx",
+    "title": "Guided hotel tour",
+    "verify": "Open Hilton Cairo Nile Maadi. Enter through the welcome screen, jump to a named stop, pause and resume the guided tour, inspect hotspots and switch floors, model and plan. Check measurement and sharing.",
+    "team": "Enter through the welcome screen to complete the selection. Check the customer's guide, tags, floor list and measurement. Without an authored guide use the actual capture viewpoints, never the Hilton stops, logo or contacts. Report missing features explicitly."
+  },
+  "workshop": {
+    "slug": "spray-booth-layout",
+    "entry": "src/frameworks/react/main.tsx",
+    "title": "Paint booth layout",
+    "verify": "Open Collision Repair Workshop. Place and confirm the original Delta 250 model, move and rotate it, check heading and two-point measurements, draw a vehicle route, play it with the sedan and test PNG export.",
+    "team": "Keep the booth and vehicle as reference assets on the selected workshop. Confirm model scale against a known dimension, place the booth again and check the route. Always require on-site verification."
+  },
+  "blender": {
+    "slug": "astra-blender",
+    "entry": "src/main.ts",
+    "title": "Scan to Blender",
+    "verify": "Open the original Realsee tour and the reconstructed GLB side by side. Play the original walkthrough. Verify orbit, zoom, plan view and reset. The editable .blend download is separate.",
+    "team": "After selecting your Team VR, load its corresponding self-contained .glb with Open local GLB. The original model must never be presented as the new reconstruction. If the customer has an editable .blend, use Blender to export a preview copy without overwriting it. For raw scans, follow the [reconstruction guide](https://github.com/realsee-developer/skills/tree/main/.agents/skills/realsee-blender-reconstruction) with local Blender, matching scale and openings against the original textured model, E57 or drawings. Check that a wall and a door can be selected independently before delivering the .blend and exported .glb. If Blender or source geometry is missing, report it. A Team tour alone is not an editable model.",
+    "artifact": "Export model with target_format=glb. Click Load model export to inspect the downloaded model alongside its source VR. The GLB is scan geometry, not an editable reconstruction. Run blender --background --factory-startup --python-exit-code 1 --python scripts/import-blender.py -- MODEL.glb REFERENCE.blend with the prepared GLB and a new path. Alternatively use a separate Python process with bpy installed. This saves and reopens the scan reference. Reconstruct and verify the requested geometry separately."
+  },
+  "defurnish": {
+    "local": true,
+    "entry": "src/cases/defurnish.ts",
+    "title": "Furniture removal",
+    "verify": "Use the original interactive Realsee player at https://realsee.ai/EOxx8d7D. Check navigation and its furnished and empty views. The external player and its content require network access.",
+    "team": "## Create and verify a new empty VR\n\n1. Select Load panorama export. Confirm what to remove and what to keep. Identify the image model, what data it receives, its supported resolution and potential costs. Get permission for one test edit before sending any image. Invoke the approved image editing tool on a copy of the first full-resolution pano_N.jpg. Remove movable furniture only. Preserve fixtures, geometry, camera direction, lighting, 360° wrap and exact 2:1 dimensions. Save an upright edited_N.jpg beside its original. Do not stretch a flat image to fit.\n2. Reload the export and toggle Show edited at the same viewpoint. Show the user the test edit and identify inferred areas. Get approval for the remaining points. Call the model on each remaining panorama with consistent instructions. Reuse verified edits on interruption. Inspect seams and consistency between adjoining views. Stop and explain any missing input, compatible model or permission.\n3. Follow [Realsee Pano-to-VR](https://developer.realsee.ai/docs/pano-to-vr). Use a private local helper for the documented API calls. Validate every edited JPEG against its source dimensions. Confirm floor assignments and the new project name. Build a fresh ZIP containing only a root manifest.json (version 1.0, project_name, floor_map and ordered scan_list) and images/pano_N.jpg from the edited copies. Match each scan ID to the filename stem. Check all original indexes are present exactly once. Show the manifest summary and ZIP digest for review.\n4. Get separate approval for uploading the edited set to Realsee and creating one potentially billable Team project. Use the authorized backend only. Obtain temporary upload credentials via GET /open/v1/pano/file/token and upload the reviewed ZIP. Use the documented private_cos_key or zip_cos_url and the same project_name in one POST /open/v1/pano/task/submit. Record a local reservation before submission. Keep project_id and task_code in a private receipt. Never retry an uncertain submission. Poll GET /open/v1/pano/task/status with that task_code, refreshing expired access without resubmitting. Stop on failure. Keep credentials, object paths and temporary links out of chat and logs.\n5. On success open the returned vr_url locally and verify rendered views and navigation between rooms and floors. Compare with the source and give the owner the new VR link privately. Keep the source VR untouched. Choose edited VR and Open image pair are optional checks for matching viewpoints. An existing pair, a ZIP or a pending task does not establish a newly produced VR. Report any blocked step.",
+    "artifact": "Request the panorama ZIP with all_indexes=true. Use NumPy and Pillow in an isolated Python environment. Check the full inventory against the selected scene. Require all six cube faces or the full 2:1 panorama for each capture index. Never use screenshots or thumbnails. Keep originals and capture indexes intact."
+  },
+  "point-cloud": {
+    "local": true,
+    "entry": "src/cases/point-cloud.ts",
+    "title": "E57 point cloud",
+    "verify": "Use the original point-cloud preview from the storefront. Switch between both floors and rooms. Check drag, rotation, zoom and Reset view. This first dataset is a labeled procedural sample.",
+    "team": "Select a Galois capture for E57. After conversion, click Load E57 export. Check the scan and point counts and compare orientation against the VR. Never substitute PLY, a rendered mesh or the sample cloud. If the customer already has an E57, use it locally instead of spending download quota. Ask for optional floor and room bounds. Use a local Python environment with numpy and pye57 (see scripts/convert-e57.py). Run python scripts/convert-e57.py INPUT.e57 OUTPUT.json outside the served folders, optionally adding --regions REGIONS.json. Open the result with Open local scan. The converter applies scanner poses once, uses metres and records the centre and sampling interval. Check a known distance against the input. Use only supplied bounds for the floor and room filters. Do not invent room names, use survey data as a public asset, or call an unrelated VR API.",
+    "artifact": "Export point_cloud with target_format=e57. Install numpy and pye57 in an isolated Python environment. The build reads the original E57 from the ZIP and converts a bounded preview to cloud.json. Retain scan.e57 as the authoritative source."
+  }
+}
