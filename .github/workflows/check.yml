@@ -6,7 +6,9 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on:
+      group: realsee-ci
+      labels: realsee-ci
     strategy:
       matrix:
         framework: [react, vue, typescript]
